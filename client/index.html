@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клининговое агентство — мобильный клиент</title>
+<style>
+  :root{
+    --primary:#2ecc71; --primary-d:#27ae60; --bg:#f4f6f8; --card:#fff;
+    --text:#2c3e50; --muted:#7f8c8d; --danger:#e74c3c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  .phone{max-width:420px;margin:16px auto;background:var(--card);border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden;min-height:640px}
+  header{background:var(--primary);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+  header h1{font-size:18px}
+  .status-dot{width:10px;height:10px;border-radius:50%;background:#ff6b6b;display:inline-block}
+  .status-dot.on{background:#fff}
+  main{padding:16px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tab{flex:1;padding:10px;text-align:center;border-radius:12px;background:#eef1f4;cursor:pointer;font-weight:600;font-size:14px}
+  .tab.active{background:var(--primary);color:#fff}
+  .view{display:none}
+  .view.active{display:block}
+  .card{background:#fafbfc;border:1px solid #e8ecef;border-radius:14px;padding:14px;margin-bottom:12px}
+  .card h3{font-size:15px;margin-bottom:4px}
+  .card .muted{font-size:12px;color:var(--muted)}
+  .price{color:var(--primary-d);font-weight:700;font-size:16px}
+  .row{display:flex;gap:8px;margin-bottom:10px}
+  input,select,button{width:100%;padding:12px;border-radius:10px;border:1px solid #dce0e4;font-size:14px;font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--primary)}
+  .btn{background:var(--primary);color:#fff;border:none;font-weight:700;cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--primary-d)}
+  .btn.ghost{background:#fff;border:1px solid #dce0e4;color:var(--text)}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+  .badge.new{background:#ecf0f1;color:#34495e}
+  .badge.in_progress{background:#fdf2cc;color:#b7950b}
+  .badge.done{background:#e8f8f0;color:#1e8449}
+  .badge.cancelled{background:#fdecea;color:#c0392b}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+  .toast.show{opacity:1}
+  .hidden{display:none}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  .sep{height:1px;background:#e8ecef;margin:14px 0}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <h1>🧹 Клининг</h1>
+    <span id="authState"><span class="status-dot"></span> <span id="authText">не авторизован</span></span>
+  </header>
+  <main>
+    <!-- Вкладки -->
+    <div class="tabs">
+      <div class="tab active" data-view="tariffs">Тарифы</div>
+      <div class="tab" data-view="orders">Заказы</div>
+      <div class="tab" data-view="newOrder">Новый заказ</div>
+      <div class="tab" data-view="account">Аккаунт</div>
+    </div>
+
+    <!-- Тарифы -->
+    <div class="view active" id="view-tariffs">
+      <div id="tariffList"></div>
+      <div class="hint">Прайс-лист на услуги уборки. Данные приходят из API /tariffs.</div>
+    </div>
+
+    <!-- Заказы -->
+    <div class="view" id="view-orders">
+      <div id="orderList"></div>
+      <div class="hint" id="ordersHint">Авторизуйтесь, чтобы видеть заказы.</div>
+    </div>
+
+    <!-- Новый заказ -->
+    <div class="view" id="view-newOrder">
+      <div class="card">
+        <input id="oClient" placeholder="Имя клиента">
+        <div class="row" style="margin-top:10px"><input id="oPhone" placeholder="Телефон"></div>
+        <div class="row"><input id="oAddress" placeholder="Адрес"></div>
+        <div class="row">
+          <select id="oTariff"></select>
+        </div>
+        <div class="row"><input id="oDate" type="date" value="2026-12-10"></div>
+        <button class="btn" id="createOrderBtn">Создать заказ</button>
+      </div>
+      <div class="hint">Заказ сохраняется через POST /orders.</div>
+    </div>
+
+    <!-- Аккаунт -->
+    <div class="view" id="view-account">
+      <div class="card" id="loginCard">
+        <input id="loginUsername" placeholder="Логин">
+        <div class="row" style="margin-top:10px"><input id="loginPassword" type="password" placeholder="Пароль"></div>
+        <button class="btn" id="loginBtn">Войти</button>
+        <div class="sep"></div>
+        <h3 style="font-size:14px;margin-bottom:8px">Регистрация</h3>
+        <input id="regName" placeholder="Имя">
+        <div class="row" style="margin-top:10px"><input id="regLogin" placeholder="Логин (мин. 3 симв.)"></div>
+        <div class="row"><input id="regEmail" placeholder="Email"></div>
+        <div class="row"><input id="regPhone" placeholder="Телефон"></div>
+        <div class="row"><input id="regPassword" type="password" placeholder="Пароль (мин. 8 симв.)"></div>
+        <button class="btn ghost" id="regBtn">Зарегистрироваться</button>
+      </div>
+      <div class="card hidden" id="profileCard">
+        <h3 id="profileName"></h3>
+        <div class="muted" id="profileMeta"></div>
+        <div class="sep"></div>
+        <button class="btn ghost" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "http://localhost:8000";
+const BASE = API + "/api/v1";
+let token = localStorage.getItem("ca_token") || "";
+
+const $ = (id) => document.getElementById(id);
+const toast = (m) => { const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); };
+const auth = () => token ? { "Authorization": "Bearer " + token } : {};
+
+function updateAuthUI(){
+  $("authText").textContent = token ? "авторизован" : "не авторизован";
+  $("authState").querySelector(".status-dot").classList.toggle("on", !!token);
+  $("loginCard").classList.toggle("hidden", !!token);
+  $("profileCard").classList.toggle("hidden", !token);
+  if (token){ fetch(BASE+"/users/me",{headers:auth()}).then(r=>r.json()).then(u=>{
+    $("profileName").textContent = u.name || u.login;
+    $("profileMeta").textContent = u.email + " · " + u.phone + " · роль: " + u.role;
+  }).catch(()=>{});
+  }
+}
+
+async function loadTariffs(){
+  try{
+    const r = await fetch(BASE+"/tariffs");
+    const list = await r.json();
+    $("tariffList").innerHTML = list.map(t =>
+      `<div class="card"><h3>${t.name}</h3>
+       <div class="muted">${t.description}</div>
+       <div style="margin-top:6px"><span class="price">${t.price_per_unit} ₽</span> / ${t.unit_label} · ${t.duration_minutes} мин</div></div>`
+    ).join("") || "<div class='muted'>Нет тарифов</div>";
+    $("oTariff").innerHTML = list.map(t => `<option value="${t.id}">${t.name} — ${t.price_per_unit} ₽</option>`).join("");
+  }catch(e){ toast("Не удалось загрузить тарифы: "+e.message); }
+}
+
+async function loadOrders(){
+  try{
+    if(!token) { $("orderList").innerHTML=""; return; }
+    const r = await fetch(BASE+"/orders?page=1&page_size=100",{headers:auth()});
+    const data = await r.json();
+    $("ordersHint").textContent = "Всего заказов: " + data.total;
+    $("orderList").innerHTML = data.items.map(o =>
+      `<div class="card">
+         <div style="display:flex;justify-content:space-between">
+           <h3>#${o.id} · ${o.client_name}</h3>
+           <span class="badge ${o.status}">${o.status}</span>
+         </div>
+         <div class="muted">${o.address}</div>
+         <div class="muted">📅 ${o.due_date} · ${o.tariff_name || "—"} · ${o.client_phone}</div>
+       </div>`
+    ).join("") || "<div class='muted'>Заказов нет</div>";
+  }catch(e){ toast("Ошибка загрузки заказов"); }
+}
+
+// Вкладки
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+    tab.classList.add("active");
+    $("view-"+tab.dataset.view).classList.add("active");
+    if(tab.dataset.view==="orders") loadOrders();
+  });
+});
+
+$("loginBtn").addEventListener("click", async () => {
+  const body = new URLSearchParams({username:$("loginUsername").value, password:$("loginPassword").value});
+  try{
+    const r = await fetch(BASE+"/auth/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
+    const j = await r.json();
+    if(!r.ok){ toast(j.detail||"Ошибка входа"); return; }
+    token = j.access_token; localStorage.setItem("ca_token", token);
+    updateAuthUI(); toast("Вход выполнен"); loadOrders();
+  }catch(e){ toast("Ошибка: "+e.message); }
+});
+
+$("regBtn").addEventListener("click", async () => {
+  const body = JSON.stringify({
+    login:$("regLogin").value, email:$("regEmail").value, name:$("regName").value,
+    phone:$("regPhone").value, password:$("regPassword").value, role:"operator"
+  });
+  try{
+    const r = await fetch(BASE+"/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body});
+    const j = await r.json();
+    if(!r.ok){ toast(Array.isArray(j.detail)?j.detail[0].msg:j.detail); return; }
+    token = j.access_token; localStorage.setItem("ca_token", token);
+    updateAuthUI(); toast("Регистрация успешна"); loadOrders();
+  }catch(e){ toast("Ошибка: "+e.message); }
+});
+
+$("logoutBtn").addEventListener("click", ()=>{ token=""; localStorage.removeItem("ca_token"); updateAuthUI(); toast("Вы вышли"); });
+
+$("createOrderBtn").addEventListener("click", async () => {
+  if(!token){ toast("Сначала войдите"); return; }
+  const body = JSON.stringify({
+    client_name:$("oClient").value, client_phone:$("oPhone").value, address:$("oAddress").value,
+    tariff_id:parseInt($("oTariff").value), due_date:$("oDate").value
+  });
+  try{
+    const r = await fetch(BASE+"/orders",{method:"POST",headers:{"Content-Type":"application/json",...auth()},body});
+    const j = await r.json();
+    if(!r.ok){ toast(j.detail||"Ошибка"); return; }
+    toast("Заказ #"+j.id+" создан"); loadOrders();
+  }catch(e){ toast("Ошибка: "+e.message); }
+});
+
+updateAuthUI(); loadTariffs();
+</script>
+</body>
+</html>

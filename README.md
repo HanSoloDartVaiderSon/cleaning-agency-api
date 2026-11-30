@@ -1,0 +1,246 @@
+# Клининговое агентство API
+
+REST API для мобильного приложения, которое цифровизирует процессы клинингового агентства:
+тарифы на уборку, заказы с адресом и клиентом, назначение исполнителей, статусы и расписание по датам.
+Проект выполнен в рамках **МДК.05.02 «Разработка приложений»**.
+
+## Для чего это нужно
+
+Агентству нужен единый инструмент, чтобы вести прайс-лист, принимать заказы и распределять
+работу между клинерами без бумажных журналов и перезвонов. Приложение даёт оператору и клинеру
+одну точку: тарифы, создание заказа с адресом и датой, отслеживание статуса
+(новый → в работе → выполнен/отменён) и расписание заказов по дням.
+
+## Какие проблемы решает
+
+- разрозненные тарифы и цены — теперь один прайс-лист в БД;
+- потеря заказов и адресов — заказы хранятся централизованно;
+- нет единого статуса выполнения — понятный конвейер `new → in_progress → done`;
+- сложно увидеть нагрузку на дату — фильтрация заказов по дате;
+- отсутствие разграничения прав — роли оператора и администратора, JWT-авторизация.
+
+## Стек
+
+| Слой | Технология |
+|------|-----------|
+| Язык | Python 3.12, TypeScript-подобная типизация через Pydantic |
+| Веб-фреймворк | FastAPI 0.115 + Uvicorn |
+| База данных | SQLite (ORM SQLAlchemy 2), легко переключается на PostgreSQL |
+| Валидация | Pydantic v2 (аналог Zod в эталоне) |
+| Авторизация | JWT (access + refresh), Passlib/bcrypt |
+| Документация | Swagger / OpenAPI (интерактивная `/docs`) |
+| Фронтенд | Мобильный клиент: один HTML-файл (JS + Fetch) |
+| Проверки | pytest, HTTP-клиент httpx/TestClient |
+| API-проверка | Коллекция Postman (`postman/`) |
+
+## Требования
+
+- **Python 3.12** и установленные зависимости из `requirements.txt`.
+- Никаких внешних сервисов и Docker не требуется: SQLite работает из коробки.
+- Свободный порт `8000` (или укажите свой в `.env`).
+
+## Как поднять проект
+
+```bash
+# 1. Клонируйте репозиторий
+git clone https://github.com/HanSoloDartVaiderSon/cleaning-agency-api.git
+cd cleaning-agency-api
+
+# 2. Создайте виртуальное окружение и установите зависимости
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# Linux/macOS:
+# source .venv/bin/activate
+pip install -r requirements.txt
+
+# 3. Настройте окружение (опционально)
+cp .env.example .env
+
+# 4. Инициализируйте БД и заполните демо-данными (тарифы + админ)
+python -m app.seed
+
+# 5. Запустите API
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+# или
+python -m app.main
+```
+
+После запуска:
+
+- **API:** <http://localhost:8000>
+- **Swagger UI:** <http://localhost:8000/docs>
+- **OpenAPI JSON:** <http://localhost:8000/openapi.json>
+- **Мобильный клиент (демо):** <http://localhost:8000/client/>
+
+По умолчанию создаётся администратор: **login `admin`, password `admin123`**
+(обязательно смените в проде).
+
+## Запуск через Docker (опционально)
+
+Если Docker установлен, проект собирается и запускается одной командой:
+
+```bash
+docker compose up --build -d
+```
+
+Данные сохраняются в именованном томе `app_data`. Пароль админа по умолчанию
+задаётся переменной `admin123` (в проде переопределите через `SECRET_KEY`).
+
+## Как запустить тесты
+
+```bash
+pytest -q
+```
+
+Тесты покрывают регистрацию, вход, конфликт логина, защиту маршрутов,
+CRUD тарифов (с проверкой роли) и полный цикл заказа. `conftest.py` использует
+отдельную временную БД, не трогая рабочую.
+
+## Как проверить API в Postman
+
+1. Запустите сервер: `python -m uvicorn app.main:app --port 8000`
+2. В Postman: **Import** → выберите `postman/CleaningAgency.postman_collection.json`
+3. Убедитесь, что переменная `baseUrl = http://localhost:8000/api/v1`
+4. Выполняйте запросы по порядку (начните с «1. Здоровье», затем «2. Регистрация»).
+
+## Конфигурация .env
+
+Все переменные перечислены в `.env.example`. Приложение читает их через
+`pydantic-settings` и валидирует при старте.
+
+| Группа | Переменные | Назначение |
+|--------|-----------|------------|
+| Приложение | `APP_NAME`, `APP_ENV`, `DEBUG`, `API_V1_PREFIX`, `APPLICATION_PORT`, `APPLICATION_URL`, `ALLOWED_ORIGIN` | Режим, порт, префикс API, разрешённый origin |
+| База данных | `DATABASE_URL` | Строка подключения (SQLite по умолчанию, легко PostgreSQL) |
+| Безопасность | `SECRET_KEY`, `ACCESS_TOKEN_EXPIRE_MINUTES`, `REFRESH_TOKEN_EXPIRE_DAYS` | Подпись JWT и время жизни токенов |
+| Пагинация | `DEFAULT_PAGE`, `DEFAULT_PAGE_SIZE`, `MAX_PAGE_SIZE` | Настройки списков |
+
+Генерация длинного случайного секрета для прода:
+
+```bash
+openssl rand -hex 32
+```
+
+## API
+
+Полное описание запросов, ответов и схем — в Swagger UI на `/docs`.
+
+| Метод | Маршрут | Назначение | Авторизация |
+|-------|---------|-----------|-------------|
+| `GET` | `/api/v1/health` | Проверка работоспособности и БД | Нет |
+| `POST` | `/api/v1/auth/register` | Регистрация пользователя | Нет |
+| `POST` | `/api/v1/auth/login` | Вход (form: username, password) | Нет |
+| `POST` | `/api/v1/auth/refresh` | Обновить access-токен | Refresh cookie |
+| `POST` | `/api/v1/auth/logout` | Выход | Cookie |
+| `GET` | `/api/v1/auth/me` | Свой профиль | Access JWT |
+| `GET` | `/api/v1/users/me` | Свой профиль | Access JWT |
+| `PATCH` | `/api/v1/users/me` | Обновить профиль | Access JWT |
+| `PATCH` | `/api/v1/users/me/password` | Сменить пароль | Access JWT |
+| `GET` | `/api/v1/users` | Список пользователей (поиск) | Access JWT |
+| `GET` | `/api/v1/tariffs` | Список тарифов | Нет |
+| `GET` | `/api/v1/tariffs/:id` | Один тариф | Нет |
+| `POST` | `/api/v1/tariffs` | Создать тариф | Admin |
+| `PATCH` | `/api/v1/tariffs/:id` | Изменить тариф | Admin |
+| `DELETE` | `/api/v1/tariffs/:id` | Удалить тариф | Admin |
+| `GET` | `/api/v1/orders` | Список заказов (пагинация, `?date=`, `?status=`) | Access JWT |
+| `POST` | `/api/v1/orders` | Создать заказ | Access JWT |
+| `GET` | `/api/v1/orders/:id` | Один заказ | Access JWT |
+| `PATCH` | `/api/v1/orders/:id` | Изменить заказ | Access JWT |
+| `PATCH` | `/api/v1/orders/:id/status` | Сменить статус | Access JWT |
+| `DELETE` | `/api/v1/orders/:id` | Удалить заказ | Access JWT |
+
+### Пример регистрации
+
+```bash
+curl -i -X POST http://localhost:8000/api/v1/auth/register \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "login": "alex_demo",
+    "email": "alex_demo@example.com",
+    "name": "Александр",
+    "phone": "+7 900 123-45-67",
+    "password": "Password123!"
+  }'
+```
+
+Ответ содержит `accessToken`. Refresh-токен записывается в `HttpOnly`-cookie.
+
+### Пример входа
+
+```bash
+curl -i -c cookies.txt \
+  -X POST http://localhost:8000/api/v1/auth/login \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d 'username=alex_demo&password=Password123!'
+```
+
+### Создание заказа
+
+```bash
+curl -X POST http://localhost:8000/api/v1/orders \
+  -H 'Authorization: Bearer ACCESS_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "client_name": "Ирина",
+    "client_phone": "+7 999 123-45-67",
+    "address": "ул. Ленина, 12, кв. 34",
+    "tariff_id": 1,
+    "due_date": "2026-12-05"
+  }'
+```
+
+Статусы заказа: `new` (новый), `in_progress` (в работе), `done` (выполнен), `cancelled` (отменён).
+
+### Список заказов с фильтром по дате
+
+```bash
+curl 'http://localhost:8000/api/v1/orders?page=1&page_size=20&date=2026-12-05' \
+  -H 'Authorization: Bearer ACCESS_TOKEN'
+```
+
+## Обработка ошибок
+
+API использует стандартный формат FastAPI:
+
+```json
+{ "detail": "Тариф не найден" }
+```
+
+Коды: `400` — неверный ввод, `401` — нет/неверная авторизация, `403` — недостаточно прав,
+`404` — ресурс отсутствует, `409` — конфликт данных (занятый логин/email), `422` — ошибки валидации Pydantic.
+
+## Структура приложения
+
+```
+cleaning-agency-api/
+├── .env.example            # шаблон переменных окружения
+├── requirements.txt        # зависимости Python
+├── app/
+│   ├── main.py             # точка входа, Swagger, роутеры
+│   ├── config.py           # конфигурация (pydantic-settings)
+│   ├── database.py         # SQLAlchemy engine и сессия
+│   ├── security.py         # хеширование паролей и JWT
+│   ├── dependencies.py     # зависимости FastAPI (текущий пользователь, роли)
+│   ├── seed.py             # инициализация БД и демо-данных
+│   ├── models/models.py    # ORM: User, Tariff, Order
+│   ├── schemas/schemas.py  # Pydantic DTO
+│   ├── crud/crud.py        # операции с БД
+│   └── routers/            # auth, orders, tariffs, users, utils
+├── client/index.html       # мобильный клиент (демо)
+├── postman/                # коллекция запросов Postman
+└── tests/                  # pytest-тесты (test_api.py, conftest.py)
+```
+
+## Интересные кодовые решения
+
+- Императивная роль-проверка через фабрику `require_role()` — единая точка разграничения прав.
+- Access + refresh JWT: refresh-токен хранится в `HttpOnly`-cookie, access — в ответе и у клиента.
+- Конфигурация через `pydantic-settings` с валидацией при старте (как Zod в NestJS-эталоне).
+- Пагинация и фильтрация списков на уровне SQL-запроса, а не в памяти.
+- ORM SQLite из коробки, сцена для перехода на PostgreSQL меняется одной переменной `DATABASE_URL`.
+- Мобильный клиент на чистом HTML/JS без сборки — удобно демонстрировать на защите.
+
+## Лицензия
+
+MIT

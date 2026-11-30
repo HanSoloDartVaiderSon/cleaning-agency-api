@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Презентация — Мобильное приложение клинингового агентства (МДК.05.02)</title>
+<style>
+  :root{--accent:#2ecc71;--accent-d:#27ae60;--dark:#1e2b37;--text:#2c3e50;--muted:#7f8c8d;--bg:#f4f6f8;--card:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  .deck{max-width:960px;margin:24px auto;padding:0 16px}
+  .slide{background:var(--card);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:36px 40px;margin-bottom:24px;page-break-after:always}
+  h1{font-size:34px;color:var(--dark);margin-bottom:8px}
+  .subtitle{color:var(--muted);font-size:17px;margin-bottom:16px}
+  h2{font-size:24px;color:var(--accent-d);margin-bottom:16px;border-bottom:3px solid var(--accent);padding-bottom:8px}
+  h3{font-size:18px;color:var(--dark);margin:14px 0 6px}
+  p{margin-bottom:10px}
+  ul,ol{margin:6px 0 12px 22px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid #e2e8ee;padding:9px 12px;text-align:left}
+  th{background:var(--accent);color:#fff}
+  tr:nth-child(even){background:#fafcfc}
+  .tag{display:inline-block;background:#eafaf1;color:var(--accent-d);border:1px solid #c8f0dc;padding:4px 12px;border-radius:20px;font-size:14px;margin:3px 4px 3px 0;font-weight:600}
+  .badge{display:inline-block;background:var(--dark);color:#fff;padding:2px 10px;border-radius:6px;font-size:13px;margin-bottom:6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card-mini{background:#fafbfc;border:1px solid #e8ecef;border-radius:12px;padding:14px}
+  .code{background:#1e2b37;color:#aef;padding:14px 16px;border-radius:10px;font-family:Consolas,monospace;font-size:13px;overflow-x:auto;white-space:pre}
+  .num{font-size:44px;font-weight:800;color:var(--accent-d)}
+  .footer{text-align:center;color:var(--muted);font-size:15px;margin:30px 0}
+  .step{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .step-num{background:var(--accent);color:#fff;min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media print{ body{background:#fff} .slide{box-shadow:none;border:1px solid #ddd} }
+  @media (max-width:640px){ .grid,.two-col{grid-template-columns:1fr} .slide{padding:22px 18px} h1{font-size:26px} }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- Слайд 1: титул -->
+  <div class="slide">
+    <div class="badge">МДК.05.02 · Разработка приложений</div>
+    <h1>Мобильное приложение<br>клинингового агентства</h1>
+    <div class="subtitle">Цифровизация процессов деятельности клинингового агентства: тарифы, заказы, исполнители и статусы</div>
+    <p><b>Стек:</b> Python · FastAPI · SQLite · JWT · Swagger · pytest · Postman</p>
+    <p><b>Репозиторий:</b> github.com/HanSoloDartVaiderSon/cleaning-agency-api</p>
+  </div>
+
+  <!-- Слайд 2: Для чего и какие проблемы решает -->
+  <div class="slide">
+    <h2>Для чего это нужно</h2>
+    <p>Клининговому агентству нужен единый инструмент, чтобы вести прайс-лист, принимать заказы и распределять работу между клинерами — без бумажных журналов и лишних перезвонов.</p>
+    <h2>Какие проблемы решает</h2>
+    <div class="grid">
+      <div class="card-mini">🪧 <b>Разрозненные тарифы</b> — единый прайс-лист в базе данных</div>
+      <div class="card-mini">🗂️ <b>Потеря заказов и адресов</b> — централизованное хранение</div>
+      <div class="card-mini">🔁 <b>Нет статусов</b> — конвейер new → in_progress → done</div>
+      <div class="card-mini">📅 <b>Скрытая нагрузка</b> — заказы по дате, расписание</div>
+      <div class="card-mini">🔐 <b>Нет разграничения прав</b> — роли оператора и администратора</div>
+      <div class="card-mini">📱 <b>Устаревшие процессы</b> — мобильный клиент вместо бумаги</div>
+    </div>
+  </div>
+
+  <!-- Слайд 3: Стек -->
+  <div class="slide">
+    <h2>Технологический стек</h2>
+    <table>
+      <tr><th>Слой</th><th>Технология</th></tr>
+      <tr><td>Язык</td><td>Python 3.12</td></tr>
+      <tr><td>Веб-фреймворк</td><td>FastAPI + Uvicorn</td></tr>
+      <tr><td>База данных</td><td>SQLite · ORM SQLAlchemy 2 (легко → PostgreSQL)</td></tr>
+      <tr><td>Валидация</td><td>Pydantic v2</td></tr>
+      <tr><td>Авторизация</td><td>JWT (access + refresh) · bcrypt</td></tr>
+      <tr><td>Документация</td><td>Swagger / OpenAPI</td></tr>
+      <tr><td>Фронтенд</td><td>Мобильный клиент (HTML/JS)</td></tr>
+      <tr><td>Проверки</td><td>pytest · коллекция Postman</td></tr>
+    </table>
+  </div>
+
+  <!-- Слайд 4: Интересные кодовые решения -->
+  <div class="slide">
+    <h2>Интересные кодовые решения</h2>
+    <div class="card-mini" style="margin-bottom:12px">
+      <b>🔐 Роль-проверка через фабрику `require_role()`</b><br>
+      <div class="code">def require_role(*roles):
+    def checker(user = Depends(get_current_user)):
+        if user.role not in roles:
+            raise HTTPException(403, "Недостаточно прав")
+        return user
+    return checker</div>
+      Одна точка разграничения прав вместо дублирования кода.
+    </div>
+    <div class="card-mini" style="margin-bottom:12px">
+      <b>🔑 Access + refresh JWT</b> — refresh-токен в HttpOnly-куке, access — у клиента. Одноразовость и ротация токенов.
+    </div>
+    <div class="card-mini" style="margin-bottom:12px">
+      <b>⚙️ Конфигурация с валидацией при старте</b> — pydantic-settings читает и проверяет `SECRET_KEY`, порт, время жизни токенов.
+    </div>
+    <div class="card-mini">
+      <b>📄 SQLite из коробки, путь к PostgreSQL одной строкой</b> — меняется только `DATABASE_URL`.
+    </div>
+  </div>
+
+  <!-- Слайд 5: Как тестировал -->
+  <div class="slide">
+    <h2>Как тестировал</h2>
+    <div class="two-col">
+      <div>
+        <h3>Автотесты (pytest)</h3>
+        <ul>
+          <li>Регистрация и вход</li>
+          <li>Конфликт занятого логина (409)</li>
+          <li>Защита маршрутов (без токена → 401)</li>
+          <li>Права: оператор не создаёт тариф (403)</li>
+          <li>Полный цикл заказа и смены статуса</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Коллекция Postman</h3>
+        <ul>
+          <li>12 запросов: health, register, login, профиль, тарифы, заказы, статусы, refresh, logout</li>
+          <li>Автосохранение access-токена в переменные коллекции</li>
+          <li>Сценарий «заказ по дате»</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:10px"><b>Результат:</b> <span class="num">8</span> автотестов зелёные, API проверен живыми запросами (регистрация → вход → заказ → статус → фильтр по дате).</p>
+  </div>
+
+  <!-- Слайд 6: Фичи -->
+  <div class="slide">
+    <h2>Фичи приложения</h2>
+    <div>
+      <span class="tag">Регистрация и вход</span>
+      <span class="tag">JWT авторизация</span>
+      <span class="tag">Роли: оператор/админ</span>
+      <span class="tag">Управление профилем</span>
+      <span class="tag">Смена пароля</span>
+      <span class="tag">CRUD тарифов</span>
+      <span class="tag">Создание заказов</span>
+      <span class="tag">Смена статусов</span>
+      <span class="tag">Заказы по дате</span>
+      <span class="tag">Пагинация</span>
+      <span class="tag">Поиск пользователей</span>
+      <span class="tag">Swagger-документация</span>
+      <span class="tag">Мобильный клиент</span>
+      <span class="tag">Docker Compose</span>
+    </div>
+  </div>
+
+  <!-- Слайд 7: Итоги -->
+  <div class="slide">
+    <h2>Что сделано и как поднять</h2>
+    <div class="step"><div class="step-num">1</div><div><b>Открытый репозиторий</b> на GitHub в ветке `main`</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>README</b> с инструкцией подъёма проекта, стеком и API</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Тесты</b> и <b>коллекция Postman</b> для проверки API</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Мобильный клиент</b> для демонстрации</div></div>
+    <div style="margin-top:14px">
+      <div class="code">pip install -r requirements.txt
+python -m app.seed
+python -m uvicorn app.main:app --port 8000
+# Swagger: http://localhost:8000/docs
+# Клиент: http://localhost:8000/client/</div>
+    </div>
+  </div>
+
+  <div class="footer">Мобильное приложение клинингового агентства · МДК.05.02 · 2026</div>
+</div>
+</body>
+</html>
