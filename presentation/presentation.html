@@ -3,36 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Презентация — Мобильное приложение клинингового агентства (МДК.05.02)</title>
+<title>Защита — Мобильное приложение клинингового агентства (МДК.05.02)</title>
 <style>
-  :root{--accent:#2ecc71;--accent-d:#27ae60;--dark:#1e2b37;--text:#2c3e50;--muted:#7f8c8d;--bg:#f4f6f8;--card:#fff}
+  :root{--accent:#23c6cf;--accent-d:#1aa8b0;--ink:#2c3e50;--muted:#67727d;--bg:#f4f6f8;--card:#fff;--speech:#f0fbfb}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
   .deck{max-width:960px;margin:24px auto;padding:0 16px}
-  .slide{background:var(--card);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:36px 40px;margin-bottom:24px;page-break-after:always}
-  h1{font-size:34px;color:var(--dark);margin-bottom:8px}
-  .subtitle{color:var(--muted);font-size:17px;margin-bottom:16px}
-  h2{font-size:24px;color:var(--accent-d);margin-bottom:16px;border-bottom:3px solid var(--accent);padding-bottom:8px}
-  h3{font-size:18px;color:var(--dark);margin:14px 0 6px}
+  .slide{background:var(--card);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:32px 38px;margin-bottom:24px;page-break-after:always}
+  h1{font-size:34px;color:var(--ink);margin-bottom:8px}
+  .subtitle{color:var(--muted);font-size:17px;margin-bottom:12px}
+  h2{font-size:25px;color:var(--accent-d);margin:18px 0 12px;border-bottom:3px solid var(--accent);padding-bottom:8px}
+  h2:first-child{margin-top:0}
   p{margin-bottom:10px}
   ul,ol{margin:6px 0 12px 22px}
   li{margin-bottom:6px}
   table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
   th,td{border:1px solid #e2e8ee;padding:9px 12px;text-align:left}
   th{background:var(--accent);color:#fff}
-  tr:nth-child(even){background:#fafcfc}
-  .tag{display:inline-block;background:#eafaf1;color:var(--accent-d);border:1px solid #c8f0dc;padding:4px 12px;border-radius:20px;font-size:14px;margin:3px 4px 3px 0;font-weight:600}
-  .badge{display:inline-block;background:var(--dark);color:#fff;padding:2px 10px;border-radius:6px;font-size:13px;margin-bottom:6px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .card-mini{background:#fafbfc;border:1px solid #e8ecef;border-radius:12px;padding:14px}
-  .code{background:#1e2b37;color:#aef;padding:14px 16px;border-radius:10px;font-family:Consolas,monospace;font-size:13px;overflow-x:auto;white-space:pre}
-  .num{font-size:44px;font-weight:800;color:var(--accent-d)}
-  .footer{text-align:center;color:var(--muted);font-size:15px;margin:30px 0}
+  tr:nth-child(even){background:#f7fcfc}
+  .speech{background:var(--speech);border-left:5px solid var(--accent);border-radius:10px;padding:14px 16px;margin:14px 0;font-size:15.5px;color:#14474a}
+  .speech b{color:var(--accent-d)}
+  .speech .lbl{display:block;font-weight:700;color:var(--accent-d);margin-bottom:6px;letter-spacing:.3px}
+  .num{font-size:40px;font-weight:800;color:var(--accent-d)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card-mini{background:#fafbfc;border:1px solid #e8ecef;border-radius:12px;padding:13px}
+  .tag{display:inline-block;background:#eaf6f7;color:var(--accent-d);border:1px solid #c8ecee;padding:4px 12px;border-radius:20px;font-size:14px;margin:3px 4px 3px 0;font-weight:600}
   .step{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
   .step-num{background:var(--accent);color:#fff;min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .code{background:#1e2b37;color:#aef;padding:14px 16px;border-radius:10px;font-family:Consolas,monospace;font-size:13px;overflow-x:auto;white-space:pre}
+  .badge{display:inline-block;background:var(--ink);color:#fff;padding:2px 10px;border-radius:6px;font-size:13px;margin-bottom:6px}
   @media print{ body{background:#fff} .slide{box-shadow:none;border:1px solid #ddd} }
-  @media (max-width:640px){ .grid,.two-col{grid-template-columns:1fr} .slide{padding:22px 18px} h1{font-size:26px} }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr} .slide{padding:20px 16px} h1{font-size:26px} }
 </style>
 </head>
 <body>
@@ -42,130 +43,130 @@
   <div class="slide">
     <div class="badge">МДК.05.02 · Разработка приложений</div>
     <h1>Мобильное приложение<br>клинингового агентства</h1>
-    <div class="subtitle">Цифровизация процессов деятельности клинингового агентства: тарифы, заказы, исполнители и статусы</div>
+    <div class="subtitle">Цифровизация процессов: тарифы, заказы, исполнители и статусы работы</div>
+    <p>Разработал: <b>HanSoloDartVaiderSon</b></p>
     <p><b>Стек:</b> Python · FastAPI · SQLite · JWT · Swagger · pytest · Postman</p>
-    <p><b>Репозиторий:</b> github.com/HanSoloDartVaiderSon/cleaning-agency-api</p>
+    <div class="speech"><span class="lbl">Что сказать (примерно 30 секунд)</span>
+    Здравствуйте! Меня зовут ..., я разработал мобильное приложение для клинингового агентства. Суть проекта — перевести работу агентства с бумаги и звонков в удобную цифровую систему: весь прайс, заказы и статусы уборки хранятся в одном месте, и всё это работает с телефона через мобильный клиент.</div>
   </div>
 
-  <!-- Слайд 2: Для чего и какие проблемы решает -->
+  <!-- Слайд 2: Зачем это нужно -->
   <div class="slide">
-    <h2>Для чего это нужно</h2>
-    <p>Клининговому агентству нужен единый инструмент, чтобы вести прайс-лист, принимать заказы и распределять работу между клинерами — без бумажных журналов и лишних перезвонов.</p>
-    <h2>Какие проблемы решает</h2>
+    <h2>Зачем это нужно</h2>
+    <p>Клининговое агентство вёл дела по бумаге: разрозненные прайс-листы, заказы в звонках и журнале, нет общей картины, кто и когда работает. Я решил сделать единую систему, где всё под контролем.</p>
     <div class="grid">
-      <div class="card-mini">🪧 <b>Разрозненные тарифы</b> — единый прайс-лист в базе данных</div>
-      <div class="card-mini">🗂️ <b>Потеря заказов и адресов</b> — централизованное хранение</div>
-      <div class="card-mini">🔁 <b>Нет статусов</b> — конвейер new → in_progress → done</div>
-      <div class="card-mini">📅 <b>Скрытая нагрузка</b> — заказы по дате, расписание</div>
-      <div class="card-mini">🔐 <b>Нет разграничения прав</b> — роли оператора и администратора</div>
-      <div class="card-mini">📱 <b>Устаревшие процессы</b> — мобильный клиент вместо бумаги</div>
+      <div class="card-mini">🪧 Тарифы в одном прайс-листе (в базе)</div>
+      <div class="card-mini">🗂️ Заказы и адреса не теряются</div>
+      <div class="card-mini">🔁 Понятный статус каждой работы</div>
+      <div class="card-mini">📅 Видно заказы по датам</div>
+      <div class="card-mini">🔐 Есть разграничение прав</div>
+      <div class="card-mini">📱 Удобный мобильный клиент</div>
     </div>
+    <div class="speech"><span class="lbl">Что сказать</span>
+    Проблема, которую я решал: в маленьком агентстве нет единого инструмента. Прайс зашит в голове у менеджера, заказы записываются от руки, статус уборки надо уточнять по телефону. Моё приложение заменяет всё это одной системой, которую удобно открыть с телефона.</div>
   </div>
 
-  <!-- Слайд 3: Стек -->
+  <!-- Слайд 3: Из чего собрано -->
   <div class="slide">
-    <h2>Технологический стек</h2>
+    <h2>Из чего собрано</h2>
     <table>
-      <tr><th>Слой</th><th>Технология</th></tr>
+      <tr><th>Часть</th><th>Что выбрал и почему</th></tr>
       <tr><td>Язык</td><td>Python 3.12</td></tr>
-      <tr><td>Веб-фреймворк</td><td>FastAPI + Uvicorn</td></tr>
-      <tr><td>База данных</td><td>SQLite · ORM SQLAlchemy 2 (легко → PostgreSQL)</td></tr>
-      <tr><td>Валидация</td><td>Pydantic v2</td></tr>
-      <tr><td>Авторизация</td><td>JWT (access + refresh) · bcrypt</td></tr>
-      <tr><td>Документация</td><td>Swagger / OpenAPI</td></tr>
-      <tr><td>Фронтенд</td><td>Мобильный клиент (HTML/JS)</td></tr>
-      <tr><td>Проверки</td><td>pytest · коллекция Postman</td></tr>
+      <tr><td>Сервер</td><td>FastAPI — быстро, удобно писать, сам даёт документацию</td></tr>
+      <tr><td>База данных</td><td>SQLite — файл, не нужен отдельный сервер БД</td></tr>
+      <tr><td>Авторизация</td><td>JWT-токены, пароль хранится в безопасном виде (bcrypt)</td></tr>
+      <tr><td>Документация API</td><td>Swagger — наглядная страница с кнопками</td></tr>
+      <tr><td>Мобильный клиент</td><td>HTML + JavaScript, открывается в браузере телефона</td></tr>
+      <tr><td>Проверки</td><td>pytest + коллекция Postman</td></tr>
     </table>
+    <div class="speech"><span class="lbl">Что сказать</span>
+    Всё приложение я собрал на Python. За основу взял фреймворк FastAPI: он простой, но при этом сразу даёт документацию по API — это удобно и для меня, и для демонстрации. База данных — SQLite, то есть просто файл, для такого проекта этого достаточно, и не нужно ничего отдельно устанавливать.</div>
   </div>
 
-  <!-- Слайд 4: Интересные кодовые решения -->
+  <!-- Слайд 4: Самое интересное в коде -->
   <div class="slide">
-    <h2>Интересные кодовые решения</h2>
+    <h2>Самое интересное в коде</h2>
     <div class="card-mini" style="margin-bottom:12px">
-      <b>🔐 Роль-проверка через фабрику `require_role()`</b><br>
-      <div class="code">def require_role(*roles):
+      <b>🔐 Проверка прав — одной функцией</b> — не пишу одну проверку для каждой страницы, а сделал заглушку, которая сама смотрит, какая роль у пользователя.
+      <div class="code" style="margin-top:8px">def require_role(*roles):
     def checker(user = Depends(get_current_user)):
         if user.role not in roles:
             raise HTTPException(403, "Недостаточно прав")
         return user
     return checker</div>
-      Одна точка разграничения прав вместо дублирования кода.
     </div>
-    <div class="card-mini" style="margin-bottom:12px">
-      <b>🔑 Access + refresh JWT</b> — refresh-токен в HttpOnly-куке, access — у клиента. Одноразовость и ротация токенов.
-    </div>
-    <div class="card-mini" style="margin-bottom:12px">
-      <b>⚙️ Конфигурация с валидацией при старте</b> — pydantic-settings читает и проверяет `SECRET_KEY`, порт, время жизни токенов.
-    </div>
-    <div class="card-mini">
-      <b>📄 SQLite из коробки, путь к PostgreSQL одной строкой</b> — меняется только `DATABASE_URL`.
-    </div>
+    <div class="card-mini" style="margin-bottom:12px"><b>🔑 Два токена: короткий и длинный</b> — основной токен быстро «протухает», а обновление идёт по второму токену. Так безопаснее, чем один вечный токен.</div>
+    <div class="card-mini" style="margin-bottom:12px"><b>⚙️ Настройки проверяются при запуске</b> — если в конфиге что-то не так (например, пустой секретный ключ), программа сразу это увидит и не запустится с ошибкой.</div>
+    <div class="card-mini"><b>📄 Базу можно заменить одной строкой</b> — я использовал SQLite, но код написан так, что при желании легко переключиться на другую базу, поменяв одну переменную.</div>
+    <div class="speech"><span class="lbl">Что сказать</span>
+    Хочу показать одно интересное решение. Если писать проверку прав для каждого маршрута отдельно, код раздувается и легко ошибиться. Я сделал одну функцию, которая проверяет роль пользователя, и подключаю её везде. Потом, если правила меняются, правлю в одном месте. Ещё важная штука — безопасность: у пользователя есть короткий токен для работы и отдельный токен для продления сессии, пароль хранится не в открытом виде.</div>
   </div>
 
   <!-- Слайд 5: Как тестировал -->
   <div class="slide">
-    <h2>Как тестировал</h2>
-    <div class="two-col">
-      <div>
-        <h3>Автотесты (pytest)</h3>
+    <h2>Как я это проверял</h2>
+    <div class="grid">
+      <div class="card-mini"><b>Автотесты (pytest)</b>
         <ul>
           <li>Регистрация и вход</li>
-          <li>Конфликт занятого логина (409)</li>
-          <li>Защита маршрутов (без токена → 401)</li>
-          <li>Права: оператор не создаёт тариф (403)</li>
-          <li>Полный цикл заказа и смены статуса</li>
+          <li>Ошибка при занятом логине</li>
+          <li>Без токена — доступ закрыт</li>
+          <li>Нельзя назначить то, на что нет прав</li>
+          <li>Полный цикл заказа и статуса</li>
         </ul>
       </div>
-      <div>
-        <h3>Коллекция Postman</h3>
+      <div class="card-mini"><b>Коллекция Postman</b>
         <ul>
-          <li>12 запросов: health, register, login, профиль, тарифы, заказы, статусы, refresh, logout</li>
-          <li>Автосохранение access-токена в переменные коллекции</li>
-          <li>Сценарий «заказ по дате»</li>
+          <li>12 готовых запросов по всем функциям</li>
+          <li>Токен подставляется автоматически</li>
+          <li>Удобно показать живой сценарий</li>
         </ul>
       </div>
     </div>
-    <p style="margin-top:10px"><b>Результат:</b> <span class="num">8</span> автотестов зелёные, API проверен живыми запросами (регистрация → вход → заказ → статус → фильтр по дате).</p>
+    <p style="margin-top:10px">Результат: <span class="num">8</span> автотестов проходят, весь сценарий API проверен живыми запросами.</p>
+    <div class="speech"><span class="lbl">Что сказать</span>
+    Чтобы не выпустить «сырое» приложение, я написал автотесты на pytest — это небольшие программы, которые сами проверяют: регистрация, вход, доступ без токена, права доступа и полный цикл заказа. Их у меня восемь, все зелёные. Плюс я оформил коллекцию в Postman — это набор готовых запросов, которым удобно пользоваться и показывать работу API живьём.</div>
   </div>
 
-  <!-- Слайд 6: Фичи -->
+  <!-- Слайд 6: Возможности (фичи) -->
   <div class="slide">
-    <h2>Фичи приложения</h2>
+    <h2>Что умеет приложение</h2>
     <div>
       <span class="tag">Регистрация и вход</span>
-      <span class="tag">JWT авторизация</span>
+      <span class="tag">JWT-авторизация</span>
       <span class="tag">Роли: оператор/админ</span>
-      <span class="tag">Управление профилем</span>
-      <span class="tag">Смена пароля</span>
-      <span class="tag">CRUD тарифов</span>
+      <span class="tag">Профиль и смена пароля</span>
+      <span class="tag">Прайс тарифов</span>
       <span class="tag">Создание заказов</span>
       <span class="tag">Смена статусов</span>
       <span class="tag">Заказы по дате</span>
-      <span class="tag">Пагинация</span>
+      <span class="tag">Пагинация списков</span>
       <span class="tag">Поиск пользователей</span>
-      <span class="tag">Swagger-документация</span>
       <span class="tag">Мобильный клиент</span>
-      <span class="tag">Docker Compose</span>
     </div>
+    <div class="speech"><span class="lbl">Что сказать</span>
+    Основные возможности: регистрация и вход, безопасная авторизация, роли — например, обычный оператор и администратор, у админа больше прав. Работа с прайсами и заказами, изменение статуса уборки, просмотр заказов по дате. Всё это доступно в мобильном клиенте — удобной странице, открывающейся на телефоне.</div>
   </div>
 
-  <!-- Слайд 7: Итоги -->
+  <!-- Слайд 7: Как запустить / итоги -->
   <div class="slide">
-    <h2>Что сделано и как поднять</h2>
-    <div class="step"><div class="step-num">1</div><div><b>Открытый репозиторий</b> на GitHub в ветке `main`</div></div>
-    <div class="step"><div class="step-num">2</div><div><b>README</b> с инструкцией подъёма проекта, стеком и API</div></div>
-    <div class="step"><div class="step-num">3</div><div><b>Тесты</b> и <b>коллекция Postman</b> для проверки API</div></div>
-    <div class="step"><div class="step-num">4</div><div><b>Мобильный клиент</b> для демонстрации</div></div>
-    <div style="margin-top:14px">
+    <h2>Как запустить и что сделано</h2>
+    <div class="step"><div class="step-num">1</div><div>Проект лежит в открытом репозитории на GitHub (ветка <code>main</code>)</div></div>
+    <div class="step"><div class="step-num">2</div><div>В README — простая инструкция, как поднять</div></div>
+    <div class="step"><div class="step-num">3</div><div>Есть тесты и коллекция Postman</div></div>
+    <div class="step"><div class="step-num">4</div><div>Мобильный клиент для демонстрации</div></div>
+    <div style="margin-top:12px">
       <div class="code">pip install -r requirements.txt
 python -m app.seed
 python -m uvicorn app.main:app --port 8000
 # Swagger: http://localhost:8000/docs
 # Клиент: http://localhost:8000/client/</div>
     </div>
+    <div class="speech"><span class="lbl">Что сказать</span>
+    Всё готово: код лежит на GitHub, в README пошаговая инструкция для запуска, есть тесты и готовая коллекция Postman. Мобильный клиент открывается прямо в браузере телефона. Спасибо за внимание, готов ответить на вопросы!</div>
   </div>
 
-  <div class="footer">Мобильное приложение клинингового агентства · МДК.05.02 · 2026</div>
+  <div class="footer" style="text-align:center;color:var(--muted);font-size:15px;margin:26px 0">Мобильное приложение клинингового агентства · МДК.05.02 · 2026</div>
 </div>
 </body>
 </html>

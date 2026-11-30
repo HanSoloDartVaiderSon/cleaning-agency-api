@@ -165,7 +165,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const API = "http://localhost:8000";
+// Адрес сервера берём из текущего URL (работает локально и по сети без правок)
+const API = location.origin;
 const BASE = API + "/api/v1";
 let token = localStorage.getItem("ca_token") || "";
 
