@@ -25,7 +25,7 @@ REST API для мобильного приложения, которое циф
 |------|-----------|
 | Язык | Python 3.12, TypeScript-подобная типизация через Pydantic |
 | Веб-фреймворк | FastAPI 0.115 + Uvicorn |
-| База данных | SQLite (ORM SQLAlchemy 2), легко переключается на PostgreSQL |
+| База данных | PostgreSQL 16 (Docker), ORM SQLAlchemy 2 |
 | Валидация | Pydantic v2 (аналог Zod в эталоне) |
 | Авторизация | JWT (access + refresh), Passlib/bcrypt |
 | Документация | Swagger / OpenAPI (интерактивная `/docs`) |
@@ -36,17 +36,25 @@ REST API для мобильного приложения, которое циф
 ## Требования
 
 - **Python 3.12** и установленные зависимости из `requirements.txt`.
-- Никаких внешних сервисов и Docker не требуется: SQLite работает из коробки.
-- Свободный порт `8000` (или укажите свой в `.env`).
+- **Docker Desktop** — для базы данных **PostgreSQL 16** (см. `docker-compose.yml`).
+- Свободные порты `5432` (БД) и `8000` (или укажите свои в `.env`).
 
 ## Как поднять проект
+
+> База данных (PostgreSQL) поднимается через **Docker**. Сам API можно
+> запускать локально (см. ниже) или тоже в контейнере (`docker compose up`).
 
 ```bash
 # 1. Клонируйте репозиторий
 git clone https://github.com/HanSoloDartVaiderSon/cleaning-agency-api.git
 cd cleaning-agency-api
 
-# 2. Создайте виртуальное окружение и установите зависимости
+# 2. Запустите PostgreSQL в Docker (порт 5432 на localhost)
+docker compose up -d db
+docker compose ps
+# Дождитесь статуса healthy
+
+# 3. Создайте виртуальное окружение и установите зависимости
 python -m venv .venv
 # Windows:
 .venv\Scripts\activate
@@ -54,13 +62,13 @@ python -m venv .venv
 # source .venv/bin/activate
 pip install -r requirements.txt
 
-# 3. Настройте окружение (опционально)
-cp .env.example .env
+# 4. Настройте окружение: в репозитории уже лежит рабочий .env для localhost,
+#    дополнительно ничего делать не нужно (можно скопировать .env.example в .env)
 
-# 4. Инициализируйте БД и заполните демо-данными (тарифы + админ)
+# 5. Инициализируйте БД и заполните демо-данными (тарифы + админ)
 python -m app.seed
 
-# 5. Запустите API
+# 6. Запустите API
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 # или
 python -m app.main
@@ -125,16 +133,19 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --ssl-keyfile ssl\key.
 Исходный код приложения лежит в репозитории (папка `android-app/` на ветке `main`),
 собирается стандартным `gradle assembleRelease`.
 
-## Запуск через Docker (опционально)
+## Запуск через Docker (весь стек)
 
-Если Docker установлен, проект собирается и запускается одной командой:
+Если Docker установлен, API и база PostgreSQL собираются и запускаются одной командой:
 
 ```bash
 docker compose up --build -d
 ```
 
-Данные сохраняются в именованном томе `app_data`. Пароль админа по умолчанию
-задаётся переменной `admin123` (в проде переопределите через `SECRET_KEY`).
+- `db` — PostgreSQL 16 (том `db_data`).
+- `app` — FastAPI-приложение.
+
+Данные сохраняются в именованных томах. Пароль админа по умолчанию
+`admin123` (в проде переопределите через `SECRET_KEY`).
 
 ## Как запустить тесты
 
@@ -155,13 +166,16 @@ CRUD тарифов (с проверкой роли) и полный цикл з
 
 ## Конфигурация .env
 
-Все переменные перечислены в `.env.example`. Приложение читает их через
-`pydantic-settings` и валидирует при старте.
+В репозитории лежит **общий `.env` для локальной разработки (localhost)**,
+публикуемый в Git по требованиям защиты проекта. Он сразу работает:
+`docker compose up -d db` поднимает PostgreSQL, приложение подключается
+к нему через `DATABASE_URL`. Шаблон всех переменных — в `.env.example`,
+приложение читает их через `pydantic-settings` и валидирует при старте.
 
 | Группа | Переменные | Назначение |
 |--------|-----------|------------|
 | Приложение | `APP_NAME`, `APP_ENV`, `DEBUG`, `API_V1_PREFIX`, `APPLICATION_PORT`, `APPLICATION_URL`, `ALLOWED_ORIGIN` | Режим, порт, префикс API, разрешённый origin |
-| База данных | `DATABASE_URL` | Строка подключения (SQLite по умолчанию, легко PostgreSQL) |
+| База данных (Docker) | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`, `DATABASE_URL` | PostgreSQL в Docker и строка подключения |
 | Безопасность | `SECRET_KEY`, `ACCESS_TOKEN_EXPIRE_MINUTES`, `REFRESH_TOKEN_EXPIRE_DAYS` | Подпись JWT и время жизни токенов |
 | Пагинация | `DEFAULT_PAGE`, `DEFAULT_PAGE_SIZE`, `MAX_PAGE_SIZE` | Настройки списков |
 
@@ -264,6 +278,8 @@ API использует стандартный формат FastAPI:
 ```
 cleaning-agency-api/
 ├── .env.example            # шаблон переменных окружения
+├── .env                    # общий конфиг для localhost (публикуется в Git)
+├── docker-compose.yml      # PostgreSQL 16 + API в Docker
 ├── requirements.txt        # зависимости Python
 ├── app/
 │   ├── main.py             # точка входа, Swagger, роутеры
@@ -287,7 +303,7 @@ cleaning-agency-api/
 - Access + refresh JWT: refresh-токен хранится в `HttpOnly`-cookie, access — в ответе и у клиента.
 - Конфигурация через `pydantic-settings` с валидацией при старте (как Zod в NestJS-эталоне).
 - Пагинация и фильтрация списков на уровне SQL-запроса, а не в памяти.
-- ORM SQLite из коробки, сцена для перехода на PostgreSQL меняется одной переменной `DATABASE_URL`.
+- ORM SQLAlchemy 2 поверх PostgreSQL в Docker; в тестах без внешних зависимостей переключается на временный SQLite.
 - Мобильный клиент на чистом HTML/JS без сборки — удобно демонстрировать на защите. Оформление выполнено в стиле реального сервиса «Братья Чистовы» (Cleanbros): акцентный бирюзовый цвет `#23c6cf`, тёплый бежевый фон `#F4F0ED`, минималистичные скруглённые карточки.
 
 ## Лицензия
