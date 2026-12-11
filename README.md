@@ -12,6 +12,20 @@ REST API для мобильного приложения, которое циф
 - **Мобильный клиент (демо интерфейса):** https://hansolodartvaiderson.github.io/cleaning-agency-api/client/
 - **Презентация к защите:** https://hansolodartvaiderson.github.io/cleaning-agency-api/presentation/presentation.html
 
+## ☁️ Запустить сервер одним кликом (GitHub Codespaces)
+
+Живой сервер с базой данных можно запустить **прямо на GitHub, без установки программ на ПК**:
+
+1. Откройте репозиторий: https://github.com/HanSoloDartVaiderSon/cleaning-agency-api
+2. Нажмите зелёную кнопку **`Code`** → вкладка **`Codespaces`** → **`Create codespace on main`**.
+3. GitHub создаст облачную среду, сам соберёт и запустит проект (PostgreSQL + API).
+4. Когда сервер запустится, откройте адрес:
+   - **Swagger (API):** в списке портов выберите порт `8000` → **Open in Browser**
+   - **Мобильный клиент:** `https://<ваш-codespace>-8000.app.github.dev/client/`
+5. Вход: **login `admin` / password `admin123`**.
+
+> Это облачный сервер GitHub — адрес открывается на любом устройстве, в любой сети. Конфиг лежит в `.devcontainer/` и запускается автоматически.
+
 ## Для чего это нужно
 
 Агентству нужен единый инструмент, чтобы вести прайс-лист, принимать заказы и распределять
