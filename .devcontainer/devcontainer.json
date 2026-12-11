@@ -9,8 +9,17 @@
   "forwardPorts": [8000],
   "portsAttributes": {
     "8000": {
-      "label": "Клининговое агентство API (Swagger /client)",
-      "onAutoForward": "silent"
+      "label": "Клининговое агентство API (открыть сервер)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "HanSoloDartVaiderSon/cleaning-agency-api": {
+          "permissions": {}
+        }
+      }
     }
   }
 }
