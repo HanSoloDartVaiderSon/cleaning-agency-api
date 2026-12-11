@@ -1,0 +1,16 @@
+{
+  "name": "cleaning-agency-api (Codespaces)",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "pip install --upgrade pip && pip install -r requirements.txt",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Клининговое агентство API (Swagger /client)",
+      "onAutoForward": "silent"
+    }
+  }
+}
