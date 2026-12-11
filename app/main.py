@@ -60,7 +60,9 @@ def client_index():
 
 @app.get("/", include_in_schema=False)
 def root():
-    return {"message": settings.APP_NAME, "docs": "/docs", "api": settings.API_V1_PREFIX}
+    from fastapi.responses import RedirectResponse
+    # При открытии сервера сразу показываем мобильное приложение (удобно для демонстрации)
+    return RedirectResponse(url="/client/")
 
 
 if __name__ == "__main__":
