@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клининговое агентство API — защита (6 слайдов)</title>
+<style>
+  :root { --bg:#f5f7fa; --card:#fff; --ink:#1c2333; --muted:#5b6472; --accent:#2563eb; --line:#e3e8ef; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  .deck { max-width:920px; margin:0 auto; padding:24px 16px 80px; }
+  .slide { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px 24px; margin-bottom:20px; box-shadow:0 1px2px rgba(28,35,51,.04); }
+  .slide h1 { font-size:1.7rem; margin:0 0 6px; }
+  .slide h2 { font-size:1.15rem; color:var(--accent); margin:0 0 14px; font-weight:600; }
+  .slide p { line-height:1.55; color:var(--ink); }
+  .slide ul { margin:0; padding-left:1.1rem; }
+  .slide li { margin:6px 0; }
+  .meta { color:var(--muted); font-size:.85rem; margin-top:18px; border-top:1px solid var(--line); padding-top:12px; }
+  .big { font-size:15rem; }
+  .small { font-size:.9rem; color:var(--muted); }
+  .tag { display:inline-block; background:#eef3fc; color:#1d4ed8; border-radius:999px; padding:2px 10px; font-size:.8rem; margin:2px 4px 2px 0; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .two-col{grid-template-columns:1fr;} .slide{padding:20px 14px;} }
+  .nav { position:fixed; bottom:16px; right:16px; display:flex; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 12px; box-shadow:0 2px 8px rgba(28,35,51,.08); }
+  .nav button { border:0; background:var(--accent); color:#fff; border-radius:8px; padding:8px 14px; font-size:.9rem; cursor:pointer; }
+  .nav button.ghost { background:transparent; color:var(--muted); }
+  .counter { color:var(--muted); font-size:.8rem; text-align:center; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- Слайд 1 -->
+  <section class="slide">
+    <h1>Клининговое агентство API</h1>
+    <h2>Мобильное приложение для цифровизации уборки</h2>
+    <p class="big">Прайс, заказы и статусы — в одном месте, с телефона. Проект по МДК.05.02.</p>
+    <p class="small">Автор: HanSoloDartVaiderSon · 2026</p>
+    <div class="meta">
+      <span class="tag">Python3.12</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span>
+    </div>
+  </section>
+
+  <!-- Слайд 2 -->
+  <section class="slide">
+    <h2>Было → Стало</h2>
+    <div class="two-col">
+      <div>
+        <p class="small"><strong>Было</strong></p>
+        <ul>
+          <li>прайс «в голове» у менеджера</li>
+          <li>заказы — журнал и звонки</li>
+          <li>статус уточняют по телефону</li>
+          <li>не видно нагрузку на дату</li>
+          <li>нет прав доступа</li>
+        </ul>
+      </div>
+      <div>
+        <p class="small"><strong>Стало</strong></p>
+        <ul>
+          <li>единый прайс в БД</li>
+          <li>заказы с адресом и датой</li>
+          <li>конвейер статусов new → in_progress → done / cancelled</li>
+          <li>фильтр по дате и статусу</li>
+          <li>роли operator / cleaner / admin + JWT</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">Клиент на телефоне → REST API FastAPI → PostgreSQL</p>
+  </section>
+
+  <!-- Слайд 3 -->
+  <section class="slide">
+    <h2>5 проблем — 5 решений</h2>
+    <ul>
+      <li><strong>Разрозненный прайс</strong> — тарифы в БД, публичный GET /tariffs, изменение только админом</li>
+      <li><strong>Потеря заказов</strong> — заказ с клиентом, телефоном, адресом, тарифом и датой</li>
+      <li><strong>Непонятный статус</strong> — 4 валидных значения, смена отдельным запросом</li>
+      <li><strong>Нагрузка на дату</strong> — фильтр по дате и статусу, пагинация на уровне SQL</li>
+      <li><strong>Нет прав</strong> — JWT (access + refresh в HttpOnly-cookie), bcrypt-хеши</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 4 -->
+  <section class="slide">
+    <h2>Стек — почему так</h2>
+    <div class="two-col">
+      <div>
+        <p><strong>Бэкенд</strong></p>
+        <ul>
+          <li>Python3.12 + FastAPI0.115</li>
+          <li>Swagger/OpenAPI из коробки</li>
+          <li>Pydantic v2 — строгая валидация</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Данные и безопасность</strong></p>
+        <ul>
+          <li>PostgreSQL 16 (Docker), SQLite — для тестов</li>
+          <li>SQLAlchemy 2 (ORM)</li>
+          <li>JWT access (2 ч) + refresh (7 дней, HttpOnly)</li>
+          <li>bcrypt / Passlib</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">Клиент — один HTML-файл (fetch), без сборки. Проверки — pytest (9) + Postman (37 запросов, 86 проверок).</p>
+  </section>
+
+  <!-- Слайд 5 -->
+  <section class="slide">
+    <h2>Что показать в коде (4 кита)</h2>
+    <ul>
+      <li><strong>Фабрика <code>require_role("admin")</code></strong> — одна точка проверки прав для любого маршрута</li>
+      <li><strong>Два токена</strong> — короткий access в заголовке, длинный refresh в HttpOnly-cookie (JS не читает)</li>
+      <li><strong>Конфиг с валидацией при старте</strong> — pydantic-settings, ошибка видна сразу; .env в .gitignore</li>
+      <li><strong>Фильтры и пагинация в SQL</strong> — LIMIT/OFFSET в запросе, не в памяти; одна <code>DATABASE_URL</code> для PostgreSQL и SQLite</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 6 -->
+  <section class="slide">
+    <h2>Как открыть и показать</h2>
+    <ul>
+      <li><strong>Сайт</strong> — hansolodartvaiderson.github.io/cleaning-agency-api (с любого телефона)</li>
+      <li><strong>Живой сервер</strong> — кнопка Codespaces: PostgreSQL + API поднимаются сами</li>
+      <li><strong>Локально</strong> — <code>cd backend</code> → <code>cp .env.example .env</code> → <code>docker compose up -d db</code> → <code>pip install -r requirements.txt</code> → <code>python -m app.seed</code> → <code>uvicorn app.main:app --port8000</code></li>
+      <li><strong>Демо-вход</strong> — admin / admin123</li>
+    </ul>
+    <p class="small">Спасибо за внимание — готов ответить на вопросы о коде, БД, безопасности и тестах.</p>
+  </section>
+
+  <div class="counter">1 / 6</div>
+</div>
+
+<div class="nav">
+  <button class="ghost" onclick="step(-1)">← Назад</button>
+  <button onclick="step(1)">Вперёд →</button>
+</div>
+
+<script>
+let idx =0;
+const slides = document.querySelectorAll('.slide');
+const counter = document.querySelector('.counter');
+function show(i){
+  idx = Math.max(0, Math.min(slides.length-1, i));
+  slides.forEach((s,k)=>s.style.display = k===idx ? 'block':'none');
+  counter.textContent = (idx+1) + ' / ' + slides.length;
+}
+function step(d){ show(idx+d); }
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();step(1);}
+  if(e.key==='ArrowLeft'){step(-1);}
+  if(e.key==='n'||e.key==='N'){const n=document.querySelector('.nav');n.style.display=n.style.display==='none'?'flex':'none';}
+});
+show(0);
+</script>
+</body>
+</html>
