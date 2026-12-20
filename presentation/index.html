@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клининг Сервис — защита проекта</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(140deg, #0a4d9e, #001f4d);
+    color: #fff;
+    height: 100vh; overflow: hidden;
+  }
+  .deck { position: relative; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 48px 64px; opacity: 0; pointer-events: none;
+    transition: opacity .4s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 13px; color: #93c5fd; margin-bottom: 12px; }
+  h1 { font-size: 44px; line-height: 1.15; margin-bottom: 16px; }
+  h2 { font-size: 38px; margin-bottom: 22px; color: #fff; }
+  .subtitle { font-size: 18px; color: #dbeafe; max-width: 760px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+  .grid.cols3 { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; padding: 22px;
+  }
+  .card .num { font-size: 30px; color: #22c55e; font-weight: 700; margin-bottom: 8px; }
+  .card h3 { font-size: 19px; margin-bottom: 8px; }
+  .card p { color: #dbeafe; line-height: 1.45; }
+  ul { list-style: none; }
+  li { padding: 9px 0 9px 28px; position: relative; font-size: 17px; line-height: 1.4; color: #e0ecff; }
+  li::before { content: "✓"; position: absolute; left: 0; color: #22c55e; font-weight: 700; }
+  code {
+    background: rgba(0,0,0,0.35); padding: 2px 8px; border-radius: 6px;
+    font-family: "SF Mono", Consolas, monospace; font-size: 14px; color: #7dd3fc;
+  }
+  .scheme { background: rgba(0,0,0,0.3); border-radius: 14px; padding: 22px; font-size: 16px; line-height: 2; }
+  .nav {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 12px; z-index: 10;
+  }
+  .nav button {
+    background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+    padding: 10px 20px; border-radius: 30px; font-size: 15px; cursor: pointer; font-family: inherit;
+  }
+  .nav .count { background: transparent; border: none; color: #93c5fd; font-size: 15px; }
+  .counter { position: fixed; top: 20px; right: 28px; color: #93c5fd; font-size: 14px; font-family: monospace; z-index: 10; }
+  .badge-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .stack { background: rgba(147,197,253,0.15); border: 1px solid rgba(147,197,253,0.3); padding: 9px 16px; border-radius: 24px; font-size: 15px; }
+  .green { color: #22c55e; }
+  .big-num { font-size: 60px; font-weight: 800; color: #22c55e; }
+</style>
+</head>
+<body>
+<div class="counter" id="counter">1 / 10</div>
+<div class="deck" id="deck">
+
+  <section class="slide active">
+    <div class="kicker">МДК.05.02 · Разработка приложений</div>
+    <h1>Мобильное приложение<br>клинингового агентства</h1>
+    <p class="subtitle">Цифровизация учёта заказов, прозрачные цены и автоматические отчёты — всё в одном мобильном приложении. Backend + Frontend в монорепозитории.</p>
+    <div class="badge-stack">
+      <span class="stack">FastAPI</span><span class="stack">PostgreSQL</span><span class="stack">Docker</span><span class="stack">JWT</span><span class="stack">PWA</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Зачем это нужно</div>
+    <h2>Проблема</h2>
+    <p class="subtitle">Клининг-агентства ведут учёт «в тетрадке» и на словах. Это приводит к потерянным заказам, нечестным ценам и хаосу с графиком сотрудников.</p>
+    <div class="grid">
+      <div class="card"><div class="num">❌</div><h3>До</h3><p>Заказы теряются, цены «на глаз», никто не знает, кто свободен и сколько заработано.</p></div>
+      <div class="card"><div class="num">✅</div><h3>После</h3><p>Единое приложение: каталог услуг, расчёт цены по площади, статусы заказов и отчёты по выручке.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Какие проблемы решает</div>
+    <h2>Цифровизация процессов</h2>
+    <ul>
+      <li>Единый каталог услуг с <b>прозрачными ценами</b> (₽/м² + минимальный заказ).</li>
+      <li>Заказы больше <b>не теряются</b> — статус виден всегда.</li>
+      <li>Автоматический <b>расчёт стоимости</b> по площади без ошибок.</li>
+      <li>Карточки сотрудников с <b>рейтингом</b> и числом заказов.</li>
+      <li>Отчёты по <b>выручке</b> и распределению заказов по тарифам.</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Из чего собрано</div>
+    <h2>Стек технологий</h2>
+    <div class="grid">
+      <div class="card"><h3>Backend — FastAPI</h3><p>Python, REST API с Swagger-документацией, JWT-авторизация, пароли bcrypt.</p></div>
+      <div class="card"><h3>База данных — PostgreSQL (Docker)</h3><p>БД поднимается в Docker-контейнере, схема через SQLAlchemy.</p></div>
+      <div class="card"><h3>Frontend — PWA (HTML/CSS/JS)</h3><p>Мобильное приложение, устанавливается на телефон, работает офлайн.</p></div>
+      <div class="card"><h3>Тестирование</h3><p>pytest на бэкенде + коллекция запросов Postman + ручное тестирование UI.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Самое интересное в коде</div>
+    <h2>Ключевые решения</h2>
+    <div class="scheme">
+      📐 <b>Расчёт цены:</b> <code>price = max(area × per_m2, min_price)</code> — не даёт заказу быть дешевле минимума.<br><br>
+      🔐 <b>JWT-авторизация:</b> токен в каждом запросе, роли <code>admin / client</code>, пароль хешируется bcrypt.<br><br>
+      📱 <b>PWA одним файлом:</b> Service Worker кэширует интерфейс → офлайн, «Добавить на главный экран».<br><br>
+      🗄️ <b>Монорепозиторий:</b> <code>backend/</code> и <code>frontend/</code> независимы, запускаются отдельно.<br><br>
+      💾 <b>Демо-данные (seed):</b> admin, тарифы и сотрудники создаются автоматически при старте.
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Как тестировал</div>
+    <h2>Надёжность</h2>
+    <div class="grid">
+      <div class="card"><h3>🧪 pytest</h3><p>8+ тестов: вход, тарифы, создание заказа, смена статуса, роли. Работают без Docker (SQLite).</p></div>
+      <div class="card"><h3>📮 Postman-коллекция</h3><p>Готовый набор запросов: login, me, тарифы, заказ, статус. Импортируется в один клик.</p></div>
+      <div class="card"><h3>📱 Ручные тесты</h3><p>Сценарий: вход → тарифы → создание заказа → заказы → отчёты.</p></div>
+      <div class="card"><h3>🔍 Swagger</h3><p>Автодокументация API на <code>/docs</code> — можно проверить каждый эндпоинт.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Функциональность</div>
+    <h2>Фичи приложения</h2>
+    <ul>
+      <li>Авторизация <b>admin / admin123</b>, сессия сохраняется.</li>
+      <li>Каталог <b>тарифов</b> с ценой за м² и минимальным заказом.</li>
+      <li>Создание <b>заказа</b> с мгновенным расчётом стоимости.</li>
+      <li>Статусы заказов: Ожидает / В работе / Завершён / Отменён.</li>
+      <li>Карточки <b>сотрудников</b> с рейтингом.</li>
+      <li><b>Отчёты</b>: выручка, число заказов, разбивка по тарифам.</li>
+      <li><b>Офлайн</b>-режим: работает без интернета.</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Отличие от конкурентов</div>
+    <h2>Почему лучше</h2>
+    <div class="grid">
+      <div class="card"><h3>⚠️ Конкуренты</h3><p>Сервис по подписке, привязан к провайдеру, закрытый код, нужен интернет и установка из магазина.</p></div>
+      <div class="card"><h3>💪 Наше решение</h3><p>Свой код, прозрачная логика, работает локально/в Docker, PWA ставится с GitHub без магазина, офлайн-режим.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Демонстрация</div>
+    <h2>Как выглядит</h2>
+    <p class="subtitle" style="max-width:640px">Быстрый показ: вход → тарифы → создание заказа → статусы → отчёты.</p>
+    <div class="badge-stack">
+      <span class="stack">Вход: <b class="green">admin / admin123</b></span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Итог</div>
+    <h2>Результат</h2>
+    <div class="grid">
+      <div class="card"><div class="big-num">6+</div><h3>Фич</h3><p>Тарифы, заказы, сотрудники, отчёты, авторизация, офлайн.</p></div>
+      <div class="card"><div class="big-num">8+</div><h3>Тестов</h3><p>pytest + Postman-коллекция.</p></div>
+    </div>
+    <p class="subtitle" style="margin-top:24px">Мобильное приложение, которое решает реальную проблему клинингового бизнеса и готово к показу на устройстве и презентации.</p>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">← Назад</button>
+  <span class="count" id="countLabel">1 / 10</span>
+  <button id="next">Вперёд →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const countLabel = document.getElementById('countLabel');
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+    countLabel.textContent = (cur + 1) + ' / ' + slides.length;
+  }
+
+  document.getElementById('next').addEventListener('click', () => show(cur + 1));
+  document.getElementById('prev').addEventListener('click', () => show(cur - 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') show(cur + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') show(cur - 1);
+  });
+</script>
+</body>
+</html>
