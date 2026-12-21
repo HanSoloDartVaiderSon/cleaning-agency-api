@@ -45,7 +45,7 @@ jobs:
           if [ -z "$APK" ]; then
             echo "NO APK found!"; find . -path '*apk*' | head -40; exit 1
           fi
-          cp "$APK" ../КлинингАгентство.apk
+          cp "$APK" ../cleaning-agency.apk
           ls -la .. | grep -i apk
 
       - name: Show build log (diagnostic)
@@ -63,7 +63,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cleaning-agency-apk
-          path: КлинингАгентство.apk
+          path: cleaning-agency.apk
 
       - name: Upload build log (diagnostic)
         if: failure()
@@ -78,7 +78,7 @@ jobs:
         run: |
           gh release delete clean-v1.0.0 --yes >/dev/null 2>&1 || true
           git push origin --delete tag clean-v1.0.0 >/dev/null 2>&1 || true
-          gh release create clean-v1.0.0 КлинингАгентство.apk \
+          gh release create clean-v1.0.0 cleaning-agency.apk \
             --title "Клининг Сервис v1.0.0" \
             --notes "Мобильное приложение клинингового агентства (APK). Установка: скачать и открыть на Android 7.0+. Вход: admin / admin123." \
             --generate-notes >/dev/null 2>&1 || true
