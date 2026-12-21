@@ -1,3 +1,3 @@
 @echo off
 chcp 65001 >nul
-start "" "%~dp0frontend\index.html"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Запуск-приложения.ps1"
