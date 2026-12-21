@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Клининг Сервис — запуск приложения</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background: linear-gradient(180deg,#0b1f3a,#163a66); color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .card { width:min(680px,92vw); background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:24px; padding:32px; box-shadow:0 20px 60px rgba(0,0,0,.35); text-align:center; }
+    h1 { margin:0 0 10px; font-size:36px; }
+    p { line-height:1.5; color:#dbeafe; }
+    .btn { display:inline-block; margin-top:18px; background:#2f9cf4; color:#fff; text-decoration:none; padding:18px 28px; border-radius:14px; font-size:22px; font-weight:700; border:none; cursor:pointer; box-shadow:0 10px 24px rgba(47,156,244,.35); }
+    .btn:hover { transform:translateY(-1px); }
+    .btn2 { display:inline-block; margin-top:12px; background:transparent; color:#fff; text-decoration:none; padding:12px 18px; border-radius:12px; font-size:15px; border:1px solid rgba(255,255,255,.35); cursor:pointer; }
+    .small { font-size:14px; color:#c7d7ee; margin-top:18px; }
+    .links { margin-top:16px; font-size:14px; }
+    .links a { color:#9fd7ff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:56px">🧹</div>
+    <h1>Клининг Сервис</h1>
+    <p>Мобильное приложение для клинингового агентства.<br>Нажмите кнопку ниже, чтобы открыть приложение.</p>
+
+    <button class="btn" onclick="openApp()">▶ Открыть приложение</button>
+    <br>
+    <a class="btn2" href="frontend/index.html" target="_blank">Открыть в браузере (обычный режим)</a>
+
+    <p class="small">Логин: <b>admin</b> &nbsp; Пароль: <b>admin123</b></p>
+
+    <div class="links">
+      <p>Для режима локального сервера: запустите <b>ОТКРЫТЬ-ПРИЛОЖЕНИЕ.bat</b><br>
+      GitHub: <a href="https://github.com/HanSoloDartVaiderSon/cleaning-agency-api" target="_blank">открыть репозиторий</a></p>
+    </div>
+  </div>
+
+  <script>
+    function openApp() {
+      var w = 430, h = 860;
+      var left = Math.max(0, (screen.width - w) / 2);
+      var top = Math.max(0, (screen.height - h) / 2);
+      var win = window.open('frontend/index.html', 'CleaningServiceApp',
+        'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
+      if (!win) {
+        window.location.href = 'frontend/index.html';
+      }
+    }
+  </script>
+</body>
+</html>
