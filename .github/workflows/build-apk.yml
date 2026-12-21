@@ -48,6 +48,17 @@ jobs:
           cp "$APK" ../КлинингАгентство.apk
           ls -la .. | grep -i apk
 
+      - name: Show build log (diagnostic)
+        if: failure()
+        working-directory: android-app
+        run: |
+          {
+            echo "### Build log (last 80 lines)"
+            echo '```'
+            grep -v '^$' ../build.log | tail -80
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
