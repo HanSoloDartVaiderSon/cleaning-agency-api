@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>Клининг Сервис</title>
   <meta name="theme-color" content="#002f6c" />
-  <meta name="description" content="Мобильное приложение клинингового агентства" />
+  <meta name="description" content="Мобильное приложение клинингового агентства: услуги, заказы, сотрудники и отчёты. Работает офлайн." />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -14,7 +14,7 @@
 <body>
   <div id="statusbar" class="statusbar"></div>
 
-  <!-- SP/LOADER -->
+  <!-- ЗАГРУЗКА -->
   <section id="screen-splash" class="screen active">
     <div class="splash-inner">
       <div class="logo-badge">&#10025;</div>
@@ -24,29 +24,29 @@
     </div>
   </section>
 
-  <!-- LOGIN -->
+  <!-- ВХОД -->
   <section id="screen-login" class="screen">
     <div class="login-card">
       <div class="logo-badge">&#10025;</div>
       <h2>Вход в приложение</h2>
-      <p class="muted small">Демо-доступ: <b>admin</b> / <b>admin123</b></p>
+      <p class="muted small">Демо-доступ: <b>admin</b> / <b>admin123</b><br>или <b>client</b> / <b>client123</b></p>
       <form id="login-form" autocomplete="off">
         <label class="field">
           <span>Логин</span>
-          <input id="login-username" type="text" value="admin" placeholder="admin" />
+          <input id="login-username" type="text" value="admin" placeholder="admin" autocomplete="username" />
         </label>
         <label class="field">
           <span>Пароль</span>
-          <input id="login-password" type="password" value="admin123" placeholder="••••••••" />
+          <input id="login-password" type="password" value="admin123" placeholder="••••••••" autocomplete="current-password" />
         </label>
         <div id="login-error" class="error hidden"></div>
         <button class="btn primary block" type="submit">Войти</button>
       </form>
-      <button id="btn-demo" class="btn ghost block">Быстрый вход (демо)</button>
+      <button id="btn-demo" class="btn ghost block" data-action="login-demo">Быстрый вход (демо)</button>
     </div>
   </section>
 
-  <!-- APP SHELL -->
+  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
   <section id="screen-app" class="screen">
     <header class="appbar">
       <div class="appbar-title">
@@ -56,29 +56,27 @@
           <div class="appbar-role" id="user-role">Клиент</div>
         </div>
       </div>
-      <button id="btn-logout" class="iconbtn" title="Выйти">&#10138;</button>
+      <button class="iconbtn" data-action="logout" title="Выйти" aria-label="Выйти">&#10138;</button>
     </header>
 
     <main id="page-container" class="page"></main>
 
     <nav class="tabbar">
-      <button class="tab active" data-tab="tariffs"><span>&#127968;</span><span>Тарифы</span></button>
-      <button class="tab" data-tab="orders"><span>&#128203;</span><span>Заказы</span></button>
-      <button class="tab" data-tab="staff"><span>&#128101;</span><span>Сотрудники</span></button>
-      <button class="tab" data-tab="reports"><span>&#128202;</span><span>Отчёты</span></button>
+      <button class="tab active" data-action="tab" data-tab="tariffs"><span>&#127968;</span><span>Тарифы</span></button>
+      <button class="tab" data-action="tab" data-tab="orders"><span>&#128203;</span><span>Заказы</span></button>
+      <button class="tab" data-action="tab" data-tab="staff"><span>&#128101;</span><span>Сотрудники</span></button>
+      <button class="tab" data-action="tab" data-tab="reports"><span>&#128202;</span><span>Отчёты</span></button>
+      <button class="tab" data-action="tab" data-tab="settings"><span>&#9881;</span><span>Ещё</span></button>
     </nav>
+
+    <div id="fab" class="fab hidden" data-action="new-order" title="Новый заказ">+</div>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card" id="modal-content"></div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
   </section>
-
-  <!-- FAB action sheet -->
-  <div id="fab" class="fab hidden" title="Новый заказ">+</div>
-  <div id="fab-sheet" class="fab-sheet hidden"></div>
-
-  <!-- Modal -->
-  <div id="modal" class="modal hidden">
-    <div class="modal-card" id="modal-content"></div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
 
   <script src="app.js"></script>
 </body>

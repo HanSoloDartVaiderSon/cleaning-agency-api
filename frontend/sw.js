@@ -1,7 +1,9 @@
-const CACHE_NAME = 'cleaning-agent-cache-v1';
+const CACHE_NAME = 'cleaning-agent-cache-v2';
 const APP_SHELL = [
   './',
   './index.html',
+  './app.js',
+  './styles.css',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
@@ -9,7 +11,9 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
   );
 });
 

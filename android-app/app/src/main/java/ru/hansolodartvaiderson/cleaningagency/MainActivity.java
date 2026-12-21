@@ -10,8 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 /**
  * Клининг Сервис — мобильное приложение (WebView-обёртка).
- * Загружает frontend из встроенных ассетов (работает офлайн,
- * выглядит как нативное приложение без браузерной строки).
+ * Загружает frontend из встроенных ассетов: работает полностью офлайн
+ * и выглядит как обычное нативное приложение (без строки браузера).
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -30,28 +30,31 @@ public class MainActivity extends AppCompatActivity {
         settings.setAllowContentAccess(true);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                view.loadUrl(url);
-                return true;
+                return false; // всё содержимое локальное, грузим внутри WebView
             }
         });
 
         setContentView(webView);
-
-        // Загружаем приложение из встроенных ассетов (офлайн)
         webView.loadUrl("file:///android_asset/www/index.html");
     }
 
+    /** Кнопка «Назад»: сначала закрывает модальное окно, потом возвращает на тарифы. */
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        webView.evaluateJavascript(
+                "(typeof window.handleBack === 'function') ? window.handleBack() : false",
+                value -> {
+                    if (!"true".equals(value)) {
+                        MainActivity.super.onBackPressed();
+                    }
+                }
+        );
     }
 }
