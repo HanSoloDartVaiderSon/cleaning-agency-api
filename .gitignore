@@ -25,3 +25,14 @@ Thumbs.db
 
 # Служебные артефакты MultiTool/браузера
 .multitool/
+
+# Android / Gradle
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/.idea/
+android-app/*.iml
+android-app/captures/
+*.apk
+!android-app/build/outputs/**/*.apk
