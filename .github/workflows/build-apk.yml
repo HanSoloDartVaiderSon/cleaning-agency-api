@@ -33,34 +33,35 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
 
       - name: Build debug APK
-        id: build
         working-directory: android-app
         run: ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee ../build.log
 
+      - name: Copy APK to repo root
+        working-directory: android-app
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk ../КлинингАгентство.apk
+          ls -la .. | grep -i apk
+
       - name: Upload APK artifact
-        if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: cleaning-agency-apk
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: КлинингАгентство.apk
 
-      - name: Upload build log
-        if: always()
+      - name: Upload build log (diagnostic)
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: build-log
           path: build.log
 
       - name: Attach APK to Release
-        if: steps.build.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p dist
-          cp android-app/app/build/outputs/apk/debug/app-debug.apk dist/КлинингАгентство.apk
           gh release delete clean-v1.0.0 --yes >/dev/null 2>&1 || true
           git push origin --delete tag clean-v1.0.0 >/dev/null 2>&1 || true
-          gh release create clean-v1.0.0 dist/КлинингАгентство.apk \
+          gh release create clean-v1.0.0 КлинингАгентство.apk \
             --title "Клининг Сервис v1.0.0" \
             --notes "Мобильное приложение клинингового агентства (APK). Установка: скачать и открыть на Android 7.0+. Вход: admin / admin123." \
-            --generate-notes || true
+            --generate-notes >/dev/null 2>&1 || true
