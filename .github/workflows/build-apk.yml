@@ -39,7 +39,12 @@ jobs:
       - name: Copy APK to repo root
         working-directory: android-app
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk ../КлинингАгентство.apk
+          APK=$(find . -name "*.apk" -type f | head -1)
+          echo "Found APK: $APK"
+          if [ -z "$APK" ]; then
+            echo "NO APK found!"; find . -path '*apk*' | head -40; exit 1
+          fi
+          cp "$APK" ../КлинингАгентство.apk
           ls -la .. | grep -i apk
 
       - name: Upload APK artifact
