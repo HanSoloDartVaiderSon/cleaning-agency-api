@@ -71,7 +71,11 @@ gradle wrapper --gradle-version 8.7    # при необходимости
 ./gradlew assembleDebug
 ```
 
-Или проще — **сборка автоматически через GitHub Actions** (вкладка Actions → артефакт `cleaning-agency-apk` / Release `КлинингАгентство.apk`). Скачайте APK на телефон, установите (разрешив неизвестные источники) и откройте как обычное приложение.
+Или проще — **сборка автоматически через GitHub Actions** (вкладка Actions → артефакт `cleaning-agency-apk`).
+
+**⬇️ Готовый APK (скачать на телефон):** [cleaning-agency.apk](https://github.com/HanSoloDartVaiderSon/cleaning-agency-api/releases/download/clean-v1.0.0/cleaning-agency.apk) из раздела **Release**.
+
+Скачайте APK на телефон, установите (разрешив неизвестные источники) и откройте как обычное приложение. Вход: **admin / admin123**.
 
 Подробнее — в [`android-app/README.md`](android-app/README.md).
 
