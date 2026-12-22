@@ -1,23 +1,60 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Клининг Сервис — запуск</title>
-  <meta http-equiv="refresh" content="0; url=frontend/index.html">
-  <style>
-    body { font-family: Arial, sans-serif; background:#0b1f3a; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; }
-    .card { max-width:520px; padding:24px; background:#132a4a; border-radius:16px; text-align:center; }
-    a { color:#7fd3ff; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#002f6c">
+<title>Клининг Сервис — мобильное приложение и презентация</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: linear-gradient(160deg, #0b1f3a 0%, #163a66 55%, #0a4d9e 100%); color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { width: min(780px, 100%); background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 28px; padding: 40px 32px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+  .logo { font-size: 64px; line-height: 1; margin-bottom: 14px; }
+  h1 { font-size: 32px; line-height: 1.2; margin-bottom: 6px; }
+  .sub { color: #cfe2fb; font-size: 16px; margin-bottom: 28px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 26px; }
+  .btn { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 18px; border-radius: 20px; text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,0.18); background: linear-gradient(160deg, rgba(47,156,244,0.35), rgba(10,77,158,0.35)); transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(47,156,244,0.35); }
+  .btn.pres { background: linear-gradient(160deg, rgba(34,197,94,0.28), rgba(13,148,136,0.28)); }
+  .btn .ic { font-size: 34px; }
+  .btn .t { font-size: 19px; font-weight: 800; }
+  .btn .d { font-size: 13px; color: #dbeafe; line-height: 1.4; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; color: #9fd7ff; font-size: 13px; }
+  .meta span { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.15); border-radius: 30px; padding: 6px 14px; }
+  .hint { margin-top: 20px; color: #c7d7ee; font-size: 13px; line-height: 1.6; }
+  .hint b { color: #fff; }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 25px; } .logo { font-size: 48px; } }
+</style>
 </head>
 <body>
   <div class="card">
+    <div class="logo">🧹</div>
     <h1>Клининг Сервис</h1>
-    <p>Открываем мобильное приложение...</p>
-    <p>Если переход не сработал, нажмите <a href="frontend/index.html">открыть приложение</a>.</p>
-    <p style="font-size:14px;opacity:.85">Для режима локального сервера запустите файл <b>ОТКРЫТЬ-ПРИЛОЖЕНИЕ.bat</b>.</p>
+    <div class="sub">Мобильное приложение для клинингового агентства · проект по МДК.05.02</div>
+
+    <div class="grid">
+      <a class="btn" href="frontend/index.html">
+        <span class="ic">📱</span>
+        <span class="t">Приложение</span>
+        <span class="d">Мобильное PWA: тарифы, заказы, сотрудники, отчёты</span>
+      </a>
+      <a class="btn pres" href="presentation/index.html">
+        <span class="ic">📊</span>
+        <span class="t">Презентация</span>
+        <span class="d">Презентация проекта для защиты (листание стрелками)</span>
+      </a>
+    </div>
+
+    <div class="meta">
+      <span>Вход: admin / admin123</span>
+      <span>Офлайн PWA</span>
+      <span>GitHub Pages</span>
+    </div>
+
+    <div class="hint">
+      <b>Для преподавателя:</b> откройте ссылку на любом устройстве — приложение работает прямо из браузера.<br>
+      На телефоне — «Добавить на главный экран». На ПК — установите как PWA из адресной строки.
+    </div>
   </div>
-  <script>window.location.replace('frontend/index.html');</script>
 </body>
 </html>

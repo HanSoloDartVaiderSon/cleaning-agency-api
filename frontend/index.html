@@ -1,75 +1,75 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>Клининг Сервис</title>
+  <title>РљР»РёРЅРёРЅРі РЎРµСЂРІРёСЃ</title>
   <meta name="theme-color" content="#002f6c" />
-  <meta name="description" content="Мобильное приложение клинингового агентства: услуги, заказы, сотрудники и отчёты. Работает офлайн." />
+  <meta name="description" content="РњРѕР±РёР»СЊРЅРѕРµ РїСЂРёР»РѕР¶РµРЅРёРµ РєР»РёРЅРёРЅРіРѕРІРѕРіРѕ Р°РіРµРЅС‚СЃС‚РІР°: СѓСЃР»СѓРіРё, Р·Р°РєР°Р·С‹, СЃРѕС‚СЂСѓРґРЅРёРєРё Рё РѕС‚С‡С‘С‚С‹. Р Р°Р±РѕС‚Р°РµС‚ РѕС„Р»Р°Р№РЅ." />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="icon" type="image/x-icon" href="icons/icon.ico" /><link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="statusbar" class="statusbar"></div>
 
-  <!-- ЗАГРУЗКА -->
+  <!-- Р—РђР“Р РЈР—РљРђ -->
   <section id="screen-splash" class="screen active">
     <div class="splash-inner">
       <div class="logo-badge">&#10025;</div>
-      <h1>Клининг Сервис</h1>
-      <p>Мобильное приложение агентства</p>
+      <h1>РљР»РёРЅРёРЅРі РЎРµСЂРІРёСЃ</h1>
+      <p>РњРѕР±РёР»СЊРЅРѕРµ РїСЂРёР»РѕР¶РµРЅРёРµ Р°РіРµРЅС‚СЃС‚РІР°</p>
       <div class="spinner"></div>
     </div>
   </section>
 
-  <!-- ВХОД -->
+  <!-- Р’РҐРћР” -->
   <section id="screen-login" class="screen">
     <div class="login-card">
       <div class="logo-badge">&#10025;</div>
-      <h2>Вход в приложение</h2>
-      <p class="muted small">Демо-доступ: <b>admin</b> / <b>admin123</b><br>или <b>client</b> / <b>client123</b></p>
+      <h2>Р’С…РѕРґ РІ РїСЂРёР»РѕР¶РµРЅРёРµ</h2>
+      <p class="muted small">Р”РµРјРѕ-РґРѕСЃС‚СѓРї: <b>admin</b> / <b>admin123</b><br>РёР»Рё <b>client</b> / <b>client123</b></p>
       <form id="login-form" autocomplete="off">
         <label class="field">
-          <span>Логин</span>
+          <span>Р›РѕРіРёРЅ</span>
           <input id="login-username" type="text" value="admin" placeholder="admin" autocomplete="username" />
         </label>
         <label class="field">
-          <span>Пароль</span>
-          <input id="login-password" type="password" value="admin123" placeholder="••••••••" autocomplete="current-password" />
+          <span>РџР°СЂРѕР»СЊ</span>
+          <input id="login-password" type="password" value="admin123" placeholder="вЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂў" autocomplete="current-password" />
         </label>
         <div id="login-error" class="error hidden"></div>
-        <button class="btn primary block" type="submit">Войти</button>
+        <button class="btn primary block" type="submit">Р’РѕР№С‚Рё</button>
       </form>
-      <button id="btn-demo" class="btn ghost block" data-action="login-demo">Быстрый вход (демо)</button>
+      <button id="btn-demo" class="btn ghost block" data-action="login-demo">Р‘С‹СЃС‚СЂС‹Р№ РІС…РѕРґ (РґРµРјРѕ)</button>
     </div>
   </section>
 
-  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+  <!-- РћРЎРќРћР’РќРћР• РџР РР›РћР–Р•РќРР• -->
   <section id="screen-app" class="screen">
     <header class="appbar">
       <div class="appbar-title">
         <div class="avatar" id="user-avatar">A</div>
         <div>
-          <div class="appbar-name" id="user-name">Пользователь</div>
-          <div class="appbar-role" id="user-role">Клиент</div>
+          <div class="appbar-name" id="user-name">РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ</div>
+          <div class="appbar-role" id="user-role">РљР»РёРµРЅС‚</div>
         </div>
       </div>
-      <button class="iconbtn" data-action="logout" title="Выйти" aria-label="Выйти">&#10138;</button>
+      <button class="iconbtn" data-action="logout" title="Р’С‹Р№С‚Рё" aria-label="Р’С‹Р№С‚Рё">&#10138;</button>
     </header>
 
     <main id="page-container" class="page"></main>
 
     <nav class="tabbar">
-      <button class="tab active" data-action="tab" data-tab="tariffs"><span>&#127968;</span><span>Тарифы</span></button>
-      <button class="tab" data-action="tab" data-tab="orders"><span>&#128203;</span><span>Заказы</span></button>
-      <button class="tab" data-action="tab" data-tab="staff"><span>&#128101;</span><span>Сотрудники</span></button>
-      <button class="tab" data-action="tab" data-tab="reports"><span>&#128202;</span><span>Отчёты</span></button>
-      <button class="tab" data-action="tab" data-tab="settings"><span>&#9881;</span><span>Ещё</span></button>
+      <button class="tab active" data-action="tab" data-tab="tariffs"><span>&#127968;</span><span>РўР°СЂРёС„С‹</span></button>
+      <button class="tab" data-action="tab" data-tab="orders"><span>&#128203;</span><span>Р—Р°РєР°Р·С‹</span></button>
+      <button class="tab" data-action="tab" data-tab="staff"><span>&#128101;</span><span>РЎРѕС‚СЂСѓРґРЅРёРєРё</span></button>
+      <button class="tab" data-action="tab" data-tab="reports"><span>&#128202;</span><span>РћС‚С‡С‘С‚С‹</span></button>
+      <button class="tab" data-action="tab" data-tab="settings"><span>&#9881;</span><span>Р•С‰С‘</span></button>
     </nav>
 
-    <div id="fab" class="fab hidden" data-action="new-order" title="Новый заказ">+</div>
+    <div id="fab" class="fab hidden" data-action="new-order" title="РќРѕРІС‹Р№ Р·Р°РєР°Р·">+</div>
 
     <div id="modal" class="modal hidden">
       <div class="modal-card" id="modal-content"></div>
@@ -81,3 +81,5 @@
   <script src="app.js"></script>
 </body>
 </html>
+
+

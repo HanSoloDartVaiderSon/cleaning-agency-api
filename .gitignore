@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -7,7 +7,7 @@ venv/
 env/
 .env.local
 
-# Тестовая БД
+# РўРµСЃС‚РѕРІР°СЏ Р‘Р”
 test_cleaning.db
 *.sqlite3
 
@@ -20,10 +20,10 @@ test_cleaning.db
 .DS_Store
 Thumbs.db
 
-# Логи
+# Р›РѕРіРё
 *.log
 
-# Служебные артефакты MultiTool/браузера
+# РЎР»СѓР¶РµР±РЅС‹Рµ Р°СЂС‚РµС„Р°РєС‚С‹ MultiTool/Р±СЂР°СѓР·РµСЂР°
 .multitool/
 
 # Android / Gradle
@@ -36,3 +36,7 @@ android-app/*.iml
 android-app/captures/
 *.apk
 !android-app/build/outputs/**/*.apk
+
+# Сборка GitHub Pages (генерируется workflow)
+pages-build/
+

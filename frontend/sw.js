@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cleaning-agent-cache-v2';
+﻿const CACHE_NAME = 'cleaning-agent-cache-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,7 +6,8 @@ const APP_SHELL = [
   './styles.css',
   './manifest.json',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon.ico'
 ];
 
 self.addEventListener('install', (event) => {
@@ -43,3 +44,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+
+
+
