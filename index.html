@@ -23,6 +23,9 @@
   .meta span { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.15); border-radius: 30px; padding: 6px 14px; }
   .hint { margin-top: 20px; color: #c7d7ee; font-size: 13px; line-height: 1.6; }
   .hint b { color: #fff; }
+  .tg-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 14px 26px; border-radius: 14px; text-decoration: none; color: #fff; font-size: 16px; font-weight: 700; background: linear-gradient(160deg, #34aadf, #1c7fc4); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 10px 28px rgba(28,127,196,0.45); transition: transform .15s ease, box-shadow .15s ease; }
+  .tg-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(28,127,196,0.55); }
+  .tg-btn .ic { font-size: 20px; }
   @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 25px; } .logo { font-size: 48px; } }
 </style>
 </head>
@@ -55,6 +58,20 @@
       <b>Для преподавателя:</b> откройте ссылку на любом устройстве — приложение работает прямо из браузера.<br>
       На телефоне — «Добавить на главный экран». На ПК — установите как PWA из адресной строки.
     </div>
+
+    <a class="tg-btn" id="tg-share" href="https://t.me/share/url?url=https%3A%2F%2Fhansolodartvaiderson.github.io%2Fcleaning-agency-api%2F" target="_blank" rel="noopener">
+      <span class="ic">✈️</span>
+      <span>Отправить в Telegram</span>
+    </a>
+    <script>
+      (function () {
+        var pageUrl = 'https://hansolodartvaiderson.github.io/cleaning-agency-api/';
+        var text = 'Клининг Сервис — мобильное приложение и презентация (проект по МДК.05.02). Вход: admin / admin123';
+        var share = 'https://t.me/share/url?url=' + encodeURIComponent(pageUrl) + '&text=' + encodeURIComponent(text);
+        var el = document.getElementById('tg-share');
+        if (el) el.href = share;
+      })();
+    </script>
   </div>
 </body>
 </html>
