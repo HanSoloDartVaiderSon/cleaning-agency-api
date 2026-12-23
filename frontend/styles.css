@@ -232,3 +232,21 @@ button, input, select { font-family: inherit; }
   }
   #screen-login, #screen-splash { background: #0b1220; }
 }
+
+/* ПОДСКАЗКА ВНИЗУ: что куда ведёт */
+.nav-hint {
+  position: absolute; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+  background: #0b2a55; color: #e6f0ff; padding: 12px 14px 14px;
+  border-top: 2px solid #22c55e; font-size: 12px; line-height: 1.45;
+  box-shadow: 0 -8px 24px rgba(0,0,0,.35);
+  max-height: 42%; overflow-y: auto;
+}
+.nav-hint.hidden { display: none; }
+.nav-hint-title { font-weight: 800; font-size: 13px; margin-bottom: 6px; color: #fff; }
+.nav-hint-row { padding: 2px 0; }
+.nav-hint-row b { color: #7dd3fc; }
+.nav-hint-close { margin-top: 6px; color: #93c5fd; cursor: pointer; text-decoration: underline; }
+@media (min-width: 760px) {
+  .nav-hint { border-radius: 0 0 28px 28px; }
+}
+#screen-app.has-hint .page { padding-bottom: 250px; }

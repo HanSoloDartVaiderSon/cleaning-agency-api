@@ -495,6 +495,17 @@
   });
 
   /* Кнопка «Назад» в Android */
+  /* Скрытие подсказки «что куда ведёт» */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-action="hide-hint"]');
+    if (el) {
+      var h = document.getElementById('nav-hint');
+      if (h) h.classList.add('hidden');
+      var sc = document.getElementById('screen-app');
+      if (sc) sc.classList.remove('has-hint');
+    }
+  });
+
   window.handleBack = function () {
     if (!$('#modal').classList.contains('hidden')) { closeModal(); return true; }
     if (activeTab !== 'tariffs') { switchTab('tariffs'); return true; }
@@ -507,6 +518,12 @@
       navigator.serviceWorker.register('sw.js').catch(function () {});
     });
   }
+
+  /* Подсказка «что куда ведёт» видна по умолчанию */
+  (function () {
+    var sc = document.getElementById('screen-app');
+    if (sc) sc.classList.add('has-hint');
+  })();
 
   /* Запуск */
   setTimeout(function () {
