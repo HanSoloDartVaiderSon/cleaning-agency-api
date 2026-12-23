@@ -136,9 +136,18 @@ gradle wrapper --gradle-version 8.7    # при необходимости
 - **Postman-коллекция** (`backend/postman/CleaningAgency.postman_collection.json`) — готовая коллекция запросов, импортируется в Postman.
 - **Ручное тестирование UI** — по сценарию из презентации.
 
-## 📊 Презентация
+## 📊 Презентация и шпаргалки для защиты
 
-Папка [`presentation/`](presentation/) — HTML-слайды для защиты (листаются стрелками), а в `presentation/ЗАМЕТКИ-ДЛЯ-ЗАЩИТЫ.md` — шпаргалка на 5 минут.
+- [`presentation/index.html`](presentation/index.html) — HTML-слайды для защиты (10 слайдов, листаются стрелками ← →)
+- [`Шпаргалка.md`](Шпаргалка.md) — короткая шпаргалка: для чего нужен проект, какие проблемы решает, стек, кодовые решения, как тестировал, фичи
+- [`КАК-Я-РАЗРАБОТАЛ.md`](КАК-Я-РАЗРАБОТАЛ.md) — описание разработки по всем требованиям 4ИСП (репозиторий, README, презентация, Postman, Docker, .env)
+- [`presentation/ЗАМЕТКИ-ДЛЯ-ЗАЩИТЫ.md`](presentation/ЗАМЕТКИ-ДЛЯ-ЗАЩИТЫ.md) — заметки на 5 минут
+
+**Онлайн-версии (GitHub Pages):**
+- Оболочка: https://hansolodartvaiderson.github.io/cleaning-agency-api/
+- Приложение: https://hansolodartvaiderson.github.io/cleaning-agency-api/frontend/index.html
+- Презентация: https://hansolodartvaiderson.github.io/cleaning-agency-api/presentation/index.html
+- Шпаргалка: https://hansolodartvaiderson.github.io/cleaning-agency-api/Шпаргалка.md
 
 ---
 
