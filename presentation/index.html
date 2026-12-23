@@ -53,6 +53,12 @@
   .counter { position: fixed; top: 20px; right: 28px; color: #93c5fd; font-size: 14px; font-family: monospace; z-index: 10; }
   .badge-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .stack { background: rgba(147,197,253,0.15); border: 1px solid rgba(147,197,253,0.3); padding: 9px 16px; border-radius: 24px; font-size: 15px; }
+  .slide-img {
+    width: 100%; max-width: 560px; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    margin: 10px 0 6px; object-fit: cover; border: 1px solid rgba(255,255,255,.18);
+  }
+  .slide.active .slide-img { max-height: 280px; }
+  .slide-img { max-height: 180px; }
   .green { color: #22c55e; }
   .big-num { font-size: 60px; font-weight: 800; color: #22c55e; }
 </style>
@@ -64,6 +70,7 @@
   <section class="slide active">
     <div class="kicker">МДК.05.02 · Разработка приложений</div>
     <h1>Мобильное приложение<br>клинингового агентства</h1>
+    <img class="slide-img" src="../images/splash-hero.jpg" alt="Мобильное приложение Клининг Сервис">
     <p class="subtitle">Цифровизация учёта заказов, прозрачные цены и автоматические отчёты — всё в одном мобильном приложении. Backend + Frontend в монорепозитории.</p>
     <div class="badge-stack">
       <span class="stack">FastAPI</span><span class="stack">PostgreSQL</span><span class="stack">Docker</span><span class="stack">JWT</span><span class="stack">PWA</span>
@@ -118,6 +125,7 @@
   <section class="slide">
     <div class="kicker">Как тестировал</div>
     <h2>Надёжность</h2>
+    <img class="slide-img" src="../images/slide-demo-app.jpg" alt="Демо приложения">
     <div class="grid">
       <div class="card"><h3>🧪 pytest</h3><p>8+ тестов: вход, тарифы, создание заказа, смена статуса, роли. Работают без Docker (SQLite).</p></div>
       <div class="card"><h3>📮 Postman-коллекция</h3><p>Готовый набор запросов: login, me, тарифы, заказ, статус. Импортируется в один клик.</p></div>
@@ -153,7 +161,7 @@
     <div class="kicker">Демонстрация</div>
     <h2>Как выглядит</h2>
     <p class="subtitle" style="max-width:640px">Быстрый показ: вход → тарифы → создание заказа → статусы → отчёты.</p>
-    <div class="badge-stack">
+    <img class="slide-img" src="../images/slide-admin-dashboard.png" alt="Демо-экран приложения"><div class="badge-stack">
       <span class="stack">Вход: <b class="green">admin / admin123</b></span>
     </div>
   </section>
