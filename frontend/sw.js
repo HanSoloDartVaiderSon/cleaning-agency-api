@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cleaning-agent-cache-v3';
+const CACHE_NAME = 'cleaning-agent-cache-v4';
 const APP_SHELL = [
   './',
   './index.html',

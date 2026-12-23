@@ -20,7 +20,8 @@ from app.database import Base  # noqa: E402
 from app.main import app  # noqa: E402
 from app.seed import seed_db  # noqa: E402
 
-# Создаём схему и наполняем демо-данными
+# Пересоздаём схему с нуля и наполняем демо-данными (повторные запуски не должны падать)
+Base.metadata.drop_all(bind=test_engine)
 Base.metadata.create_all(bind=test_engine)
 db = TestSession()
 seed_db(db)

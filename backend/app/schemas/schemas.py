@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -66,7 +68,7 @@ class OrderResponse(BaseModel):
     area: float
     price: float
     status: str
-    date: str
+    date: datetime
 
 
 class OrderStatusUpdate(BaseModel):
