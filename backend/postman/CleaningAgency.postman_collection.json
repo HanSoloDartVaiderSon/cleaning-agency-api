@@ -2,29 +2,77 @@
   "info": {
     "_postman_id": "cleaning-agency-api",
     "name": "Cleaning Agency API",
-    "description": "Коллекция запросов для API мобильного приложения клинингового агентства (FastAPI + JWT). Вход: admin/admin123.",
+    "description": "Коллекция запросов для API мобильного приложения клинингового агентства (FastAPI + JWT).\n\nКак пользоваться:\n1. Импортируйте файл: File → Import → CleaningAgency.postman_collection.json.\n2. Поднимите backend: cd backend → copy .env.example .env → docker compose up --build (или uvicorn app.main:app --reload).\n3. Запускайте запросы по порядку сверху вниз (или Collection Runner).\n\nПеременные коллекции:\n- baseUrl — http://localhost:8000\n- adminUsername / adminPassword — admin / admin123 (демо-доступ)\n- token — заполняется автоматически после запроса «Вход (admin)»\n- tariffId — заполняется автоматически после запроса «Список тарифов»\n- orderId — заполняется автоматически после запроса «Создать заказ»\n- newUsername — уникальный логин для «Регистрации» (генерируется в Pre-request script)\n\nВ каждом запросе есть Tests-проверки (код ответа, структура JSON, значения полей), поэтому коллекцию можно прогнать через Collection Runner и увидеть результат по каждому шагу.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:8000" }
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "adminUsername", "value": "admin" },
+    { "key": "adminPassword", "value": "admin123" },
+    { "key": "token", "value": "" },
+    { "key": "tariffId", "value": "1" },
+    { "key": "orderId", "value": "1" },
+    { "key": "newUsername", "value": "" }
   ],
   "item": [
     {
       "name": "Auth",
       "item": [
         {
-          "name": "Вход (login)",
+          "name": "Регистрация (register)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('newUsername', 'client_' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test('Ответ содержит поля токена и пользователя', () => {",
+                  "  ['access_token','token_type','username','full_name','role'].forEach(k => pm.expect(json).to.have.property(k));",
+                  "});",
+                  "pm.test('Новый пользователь получает роль client', () => pm.expect(json.role).to.eql('client'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{newUsername}}\",\n  \"password\": \"pass123\",\n  \"full_name\": \"Тест Клиент\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "Вход (admin)",
           "event": [
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
+                  "pm.test('Статус 200 OK', () => pm.response.to.have.status(200));",
                   "const json = pm.response.json();",
                   "if (json.access_token) { pm.collectionVariables.set('token', json.access_token); }",
-                  "const expected = ['access_token','username','full_name','role'];",
-                  "expected.forEach(k => pm.expect(json).to.have.property(k));"
-                ],
-                "type": "text/javascript"
+                  "pm.test('Токен сохранён в переменную token', () => pm.expect(pm.collectionVariables.get('token')).to.be.a('string').and.not.empty);",
+                  "pm.test('Ответ содержит данные администратора', () => {",
+                  "  ['access_token','token_type','username','full_name','role'].forEach(k => pm.expect(json).to.have.property(k));",
+                  "  pm.expect(json.username).to.eql('admin');",
+                  "  pm.expect(json.role).to.eql('admin');",
+                  "});"
+                ]
               }
             }
           ],
@@ -34,8 +82,8 @@
             "body": {
               "mode": "urlencoded",
               "urlencoded": [
-                { "key": "username", "value": "admin" },
-                { "key": "password", "value": "admin123" }
+                { "key": "username", "value": "{{adminUsername}}" },
+                { "key": "password", "value": "{{adminPassword}}" }
               ]
             },
             "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
@@ -43,6 +91,27 @@
         },
         {
           "name": "Мой профиль (me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Профиль администратора', () => {",
+                  "  pm.expect(json.username).to.eql('admin');",
+                  "  pm.expect(json.role).to.eql('admin');",
+                  "  pm.expect(json.is_active).to.eql(true);",
+                  "});",
+                  "pm.test('Пароль не возвращается', () => {",
+                  "  pm.expect(json).to.not.have.property('hashed_password');",
+                  "  pm.expect(json).to.not.have.property('password');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
@@ -56,6 +125,25 @@
       "item": [
         {
           "name": "Список тарифов",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Каталог содержит минимум 5 тарифов', () => pm.expect(json.length).to.be.at.least(5));",
+                  "pm.test('У тарифа есть цена за м² и минимальный заказ', () => {",
+                  "  ['id','name','per_m2','min_price'].forEach(k => pm.expect(json[0]).to.have.property(k));",
+                  "  pm.expect(json[0].per_m2).to.be.a('number');",
+                  "  pm.expect(json[0].min_price).to.be.a('number');",
+                  "});",
+                  "pm.collectionVariables.set('tariffId', json[0].id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
@@ -68,7 +156,55 @@
       "name": "Заказы",
       "item": [
         {
-          "name": "Мои заказы",
+          "name": "Создать заказ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "if (json.id) { pm.collectionVariables.set('orderId', json.id); }",
+                  "pm.test('Новый заказ в статусе «Ожидает»', () => pm.expect(json.status).to.eql('Ожидает'));",
+                  "pm.test('Цена рассчитана (площадь × цена за м², не ниже минимума)', () => {",
+                  "  const tariff = json.tariff;",
+                  "  const expected = Math.max(40 * tariff.per_m2, tariff.min_price);",
+                  "  pm.expect(json.price).to.eql(expected);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"tariff_id\": {{tariffId}},\n  \"area\": 40\n}" },
+            "url": { "raw": "{{baseUrl}}/orders/", "host": ["{{baseUrl}}"], "path": ["orders", ""] }
+          }
+        },
+        {
+          "name": "Мои заказы (список)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Ответ — массив заказов', () => pm.expect(json).to.be.an('array'));",
+                  "pm.test('Созданный заказ есть в списке', () => {",
+                  "  const id = Number(pm.collectionVariables.get('orderId'));",
+                  "  pm.expect(json.some(o => o.id === id)).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
@@ -76,19 +212,20 @@
           }
         },
         {
-          "name": "Создать заказ",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Authorization", "value": "Bearer {{token}}" },
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": { "mode": "raw", "raw": "{\n  \"tariff_id\": 1,\n  \"area\": 40\n}" },
-            "url": { "raw": "{{baseUrl}}/orders/", "host": ["{{baseUrl}}"], "path": ["orders", ""] }
-          }
-        },
-        {
           "name": "Изменить статус заказа",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Статус заказа изменён на «В работе»', () => pm.expect(json.status).to.eql('В работе'));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PATCH",
             "header": [
@@ -96,7 +233,32 @@
               { "key": "Content-Type", "value": "application/json" }
             ],
             "body": { "mode": "raw", "raw": "{\n  \"status\": \"В работе\"\n}" },
-            "url": { "raw": "{{baseUrl}}/orders/1/status", "host": ["{{baseUrl}}"], "path": ["orders", "1", "status"] }
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/status", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}", "status"] }
+          }
+        },
+        {
+          "name": "Недопустимый статус (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "pm.test('Сообщение об ошибке понятное', () => pm.expect(json.detail).to.eql('Недопустимый статус'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Готово\"\n}" },
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/status", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}", "status"] }
           }
         }
       ]
@@ -106,10 +268,151 @@
       "item": [
         {
           "name": "Список сотрудников",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('В демо-данных есть сотрудники', () => pm.expect(json.length).to.be.at.least(4));",
+                  "pm.test('У сотрудника есть рейтинг и число заказов', () => {",
+                  "  ['id','name','role','rating','orders_count'].forEach(k => pm.expect(json[0]).to.have.property(k));",
+                  "  pm.expect(json[0].rating).to.be.within(1, 5);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
             "url": { "raw": "{{baseUrl}}/staff/", "host": ["{{baseUrl}}"], "path": ["staff", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Пользователи",
+      "item": [
+        {
+          "name": "Список пользователей",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Ответ — массив пользователей', () => pm.expect(json).to.be.an('array'));",
+                  "pm.test('Администратор присутствует в списке', () => {",
+                  "  pm.expect(json.some(u => u.username === 'admin' && u.role === 'admin')).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{baseUrl}}/users/", "host": ["{{baseUrl}}"], "path": ["users", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ошибки и безопасность",
+      "item": [
+        {
+          "name": "Неверный пароль (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 401 Unauthorized', () => pm.response.to.have.status(401));",
+                  "pm.test('Токен не выдан', () => pm.expect(pm.response.json()).to.not.have.property('access_token'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "username", "value": "admin" },
+                { "key": "password", "value": "wrong-password" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Сотрудники без токена (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 401 Unauthorized', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/staff/", "host": ["{{baseUrl}}"], "path": ["staff", ""] }
+          }
+        },
+        {
+          "name": "Создание заказа без токена (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 401 Unauthorized', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"tariff_id\": 1,\n  \"area\": 40\n}" },
+            "url": { "raw": "{{baseUrl}}/orders/", "host": ["{{baseUrl}}"], "path": ["orders", ""] }
+          }
+        },
+        {
+          "name": "Заказ с несуществующим тарифом (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Сообщение об ошибке понятное', () => pm.expect(pm.response.json().detail).to.eql('Тариф не найден'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"tariff_id\": 999999,\n  \"area\": 40\n}" },
+            "url": { "raw": "{{baseUrl}}/orders/", "host": ["{{baseUrl}}"], "path": ["orders", ""] }
           }
         }
       ]
